@@ -1,0 +1,6 @@
+{
+  "summary":  "Rencana implementasi lengkap aplikasi KantinCheck (React + Express + Cloud SQL PostgreSQL + Gemini AI) dengan arsitektur Clean Architecture, desain dashboard hijau gelap sesuai referensi, sistem login & multi-role (Admin & Mahasiswa), serta analitik AI.",
+  "updatedAt":  "2026-12-12T13:50:21.471343755Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
