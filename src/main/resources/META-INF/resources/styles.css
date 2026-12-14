@@ -1,0 +1,140 @@
+/* ===== KantinCheck - Vaadin theme overrides ===== */
+:root {
+  --kc-primary: #064E3B;
+  --kc-primary-dark: #053F30;
+  --kc-emerald: #10B981;
+  --kc-emerald-dark: #059669;
+  --kc-slate-bg: #F8FAFC;
+  --kc-slate-border: #E2E8F0;
+  --kc-slate-text: #0F172A;
+  --kc-slate-muted: #64748B;
+  --kc-danger: #B91C1C;
+  --kc-warning: #B45309;
+  --kc-info: #1D4ED8;
+  --kc-surface: #FFFFFF;
+}
+
+html, body {
+  background: var(--kc-slate-bg);
+  color: var(--kc-slate-text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---- cursor pointer untuk kontrol interaktif ---- */
+vaadin-button, vaadin-menu-bar-item, vaadin-menu-bar-button,
+vaadin-context-menu-item, vaadin-tab, vaadin-drawer-toggle,
+vaadin-tabs vaadin-tab, vaadin-upload vaadin-button,
+vaadin-upload-file vaadin-button, vaadin-grid-sorter,
+vaadin-side-nav-item::part(item), vaadin-side-nav-item::part(toggle-button),
+vaadin-select, vaadin-combo-box, vaadin-date-picker, vaadin-time-picker,
+a[href], .kc-thumb, .kc-preview-image, .kc-nav-item, .kc-menu-card {
+  cursor: pointer;
+}
+vaadin-button[disabled], vaadin-menu-bar-button[disabled] { cursor: not-allowed; }
+
+/* ---- tautan dapat dibedakan tanpa warna ---- */
+a[href] {
+  color: var(--kc-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+a[href]:hover { text-decoration-thickness: 2px; }
+a[href]:focus-visible { outline: 2px solid var(--kc-emerald); outline-offset: 2px; border-radius: 2px; }
+
+/* ---- kartu ---- */
+.kc-card {
+  background: var(--kc-surface);
+  border: 1px solid var(--kc-slate-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  padding: 20px;
+  box-sizing: border-box;
+}
+.kc-auth-card { width: min(440px, 94vw); }
+.kc-profile-card { width: min(560px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.kc-hint { color: var(--kc-slate-muted); font-size: .85rem; margin: 0; }
+
+/* ---- form login native ---- */
+.kc-field-label {
+  display: block; width: 100%; margin: 0 0 4px;
+  font-size: .85rem; font-weight: 600; color: #334155;
+}
+.kc-auth-card input {
+  box-sizing: border-box; width: 100%; margin: 0 0 14px;
+  padding: 11px 14px; font: inherit; color: #111827;
+  background: #fff; border: 1px solid #CBD5E1; border-radius: 10px;
+}
+.kc-auth-card input:focus-visible {
+  outline: 2px solid var(--kc-emerald); outline-offset: 1px; border-color: var(--kc-emerald);
+}
+.kc-auth-card input::placeholder { color: #9CA3AF; }
+
+/* ---- navbar & sidebar ---- */
+.kc-navbar { padding: 0 14px; background: #fff; border-bottom: 1px solid var(--kc-slate-border); }
+.kc-app-title { font-size: 1.15rem; margin: 0; color: var(--kc-primary); font-weight: 800; }
+.kc-account { gap: 10px; }
+.kc-account-name { font-weight: 700; font-size: .9rem; }
+
+/* ---- badge ---- */
+.kc-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 7px;
+  font-size: .72rem; font-weight: 700; background: #F1F5F9; color: #334155;
+  white-space: nowrap;
+}
+.kc-badge-success { background: #ECFDF5; color: #047857; }
+.kc-badge-warning { background: #FFFBEB; color: var(--kc-warning); }
+.kc-badge-danger { background: #FEF2F2; color: var(--kc-danger); }
+.kc-badge-info { background: #EFF6FF; color: var(--kc-info); }
+.kc-badge-admin { background: #EDE9FE; color: #5B21B6; }
+
+/* ---- grid & thumbnail ---- */
+.kc-grid { border-radius: 12px; background: #fff; }
+.kc-thumb { width: 60px; height: 44px; object-fit: cover; border-radius: 8px; margin: 0; }
+
+/* ---- hero login ---- */
+.kc-hero {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(16,185,129,.35), transparent 45%),
+              linear-gradient(135deg, #053F30 0%, #064E3B 45%, #0B1220 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 28px 16px; box-sizing: border-box;
+}
+.kc-hero-brand { color: #fff; max-width: 440px; }
+.kc-hero-brand h1 { font-size: 2rem; margin: 0 0 12px; font-weight: 800; }
+.kc-hero-brand p { color: #D1FAE5; line-height: 1.6; margin: 0 0 18px; }
+
+/* ---- dialog ---- */
+vaadin-dialog-overlay::part(header), .kc-dialog::part(header) {
+  background: var(--kc-primary); color: #fff;
+}
+vaadin-dialog-overlay::part(footer), .kc-dialog::part(footer) {
+  background: #F8FAFC; border-top: 1px solid var(--kc-slate-border);
+  justify-content: flex-end;
+}
+.kc-dialog-title { color: #fff; font-weight: 700; font-size: 1.05rem; }
+.kc-dialog-footer { justify-content: flex-end; }
+
+/* ---- preview gambar ---- */
+.kc-preview-viewport { max-height: 65vh; overflow: auto; display: flex; justify-content: center; }
+.kc-preview-image { max-width: 100%; transition: transform .15s ease; transform-origin: top center; }
+
+/* ---- kartu menu ---- */
+.kc-menu-card { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
+.kc-menu-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.kc-menu-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+
+/* ---- loading bar global ---- */
+.v-loading-indicator {
+  position: fixed !important; z-index: 2147483647; left: 0; top: 0;
+  width: 50%; height: 4px; opacity: 1; pointer-events: none;
+  background: linear-gradient(90deg, #064E3B, #10B981, #064E3B);
+  background-size: 200% 100%;
+  box-shadow: 0 0 10px 1px rgba(16, 185, 129, .8);
+  animation: kc-bar-start 3s 0.2s forwards, kc-bar-glow 1.2s linear infinite;
+}
+.v-loading-indicator.second { width: 80%; }
+.v-loading-indicator.third { width: 95%; }
+@keyframes kc-bar-start { 0% { width: 0; } 100% { width: 90%; } }
+@keyframes kc-bar-glow { 0% { background-position: 0 0; } 100% { background-position: -200% 0; } }

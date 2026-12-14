@@ -1,6 +1,0 @@
-{
-  "name": "KantinCheck",
-  "description": "Sistem Pencatatan Menu dan Pilihan Menu Harian Mahasiswa Institut Teknologi Del",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

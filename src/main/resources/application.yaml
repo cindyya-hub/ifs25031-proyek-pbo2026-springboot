@@ -1,0 +1,36 @@
+server:
+  port: ${APP_PORT:3000}
+  address: 0.0.0.0
+  tomcat:
+    # Foto menu dikirim sebagai data URL base64 di dalam JSON (maks ~3.5 MB).
+    max-http-form-post-size: 10MB
+    max-swallow-size: 10MB
+
+spring:
+  application:
+    name: kantincheck
+  # Membaca variabel dari file .env di root proyek (opsional).
+  config:
+    import: optional:file:.env[.properties]
+  web:
+    resources:
+      add-mappings: true
+  jackson:
+    default-property-inclusion: always
+  mvc:
+    problemdetails:
+      enabled: false
+
+vaadin:
+  # Jangan buka browser otomatis saat spring-boot:run (ramah CI/headless).
+  launch-browser: false
+  liveReload:
+    enabled: true
+
+app:
+  upload-dir: ${UPLOAD_DIR:uploads}
+
+logging:
+  level:
+    root: INFO
+    org.delcom.ifs25031springbootkantincheck: INFO
