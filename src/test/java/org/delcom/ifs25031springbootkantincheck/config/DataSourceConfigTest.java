@@ -59,7 +59,7 @@ class DataSourceConfigTest {
         try (HikariDataSource ds = build(env)) {
             assertThat(ds.getJdbcUrl()).isEqualTo("jdbc:h2:mem:cfg-test-1");
             assertThat(ds.getUsername()).isEqualTo("postgres");
-            assertThat(ds.getPassword()).isEmpty();
+            assertThat(ds.getPassword()).isNull();
         }
     }
 
@@ -70,7 +70,7 @@ class DataSourceConfigTest {
         try (HikariDataSource ds = build(env)) {
             assertThat(ds.getJdbcUrl()).isEqualTo("jdbc:postgresql://dbhost:5432/kantincheck");
             assertThat(ds.getUsername()).isEqualTo("postgres");
-            assertThat(ds.getPassword()).isEmpty();
+            assertThat(ds.getPassword()).isNull();
         }
     }
 
