@@ -145,8 +145,8 @@ public class MainLayout extends AppLayout implements RouterLayout, BeforeEnterOb
         name.addClassName("kc-account-name");
         Span role = new Span(user.role() == org.delcom.ifs25031springbootkantincheck
                 .domain.entity.UserRole.ADMIN ? "ADMIN" : "MAHASISWA");
-        role.addClassName(user.role() == org.delcom.ifs25031springbootkantincheck
-                .domain.entity.UserRole.ADMIN ? "kc-badge kc-badge-admin" : "kc-badge kc-badge-success");
+        role.addClassNames("kc-badge", user.role() == org.delcom.ifs25031springbootkantincheck
+                .domain.entity.UserRole.ADMIN ? "kc-badge-admin" : "kc-badge-success");
 
         account.removeAll();
         account.add(name, role, menu);
