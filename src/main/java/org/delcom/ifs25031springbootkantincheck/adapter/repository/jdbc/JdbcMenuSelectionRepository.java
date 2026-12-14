@@ -18,6 +18,8 @@ import java.util.StringJoiner;
 
 public class JdbcMenuSelectionRepository extends JdbcRepository
         implements MenuSelectionRepository {
+    private static final String SELECT_PREFIX = "SELECT ";
+    private static final String COL_TANGGAL = "tanggal";
 
     private static final String SELECTION_COLUMNS =
             "id, student_id, daily_menu_id, tanggal, status, created_at, updated_at";
@@ -42,7 +44,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
     public Optional<MenuSelectionEntity> findById(Long id) {
         try (var connection = connection();
              var statement = connection.prepareStatement(
-                     "SELECT " + SELECTION_COLUMNS + " FROM menu_selections WHERE id = ?")) {
+                     SELECT_PREFIX + SELECTION_COLUMNS + " FROM menu_selections WHERE id = ?")) {
             statement.setLong(1, id);
             try (var resultSet = statement.executeQuery()) {
                 return resultSet.next() ? Optional.of(mapSelection(resultSet)) : Optional.empty();
@@ -56,7 +58,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
     public List<MenuSelectionEntity> findAll() {
         try (var connection = connection();
              var statement = connection.prepareStatement(
-                     "SELECT " + SELECTION_COLUMNS + " FROM menu_selections "
+                     SELECT_PREFIX + SELECTION_COLUMNS + " FROM menu_selections "
                              + "ORDER BY updated_at DESC");
              var resultSet = statement.executeQuery()) {
             List<MenuSelectionEntity> items = new ArrayList<>();
@@ -73,7 +75,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
     public Optional<MenuSelectionEntity> findByStudentAndDate(long studentId, String tanggal) {
         try (var connection = connection();
              var statement = connection.prepareStatement(
-                     "SELECT " + SELECTION_COLUMNS + " FROM menu_selections "
+                     SELECT_PREFIX + SELECTION_COLUMNS + " FROM menu_selections "
                              + "WHERE student_id = ? AND tanggal = ? LIMIT 1")) {
             statement.setLong(1, studentId);
             statement.setString(2, tanggal);
@@ -232,7 +234,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
                 List<DailyMenuCount> items = new ArrayList<>();
                 while (resultSet.next()) {
                     items.add(new DailyMenuCount(
-                            resultSet.getString("tanggal"),
+                            resultSet.getString(COL_TANGGAL),
                             resultSet.getLong("menu_id"),
                             resultSet.getString("nama_menu"),
                             resultSet.getInt("total")
@@ -292,7 +294,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
                 resultSet.getLong("id"),
                 resultSet.getLong("student_id"),
                 resultSet.getLong("daily_menu_id"),
-                resultSet.getString("tanggal"),
+                resultSet.getString(COL_TANGGAL),
                 resultSet.getString("status"),
                 instant(resultSet, "created_at"),
                 instant(resultSet, "updated_at")
@@ -311,7 +313,7 @@ public class JdbcMenuSelectionRepository extends JdbcRepository
                 resultSet.getString("nama_menu"),
                 resultSet.getInt("harga"),
                 resultSet.getString("foto"),
-                resultSet.getString("tanggal"),
+                resultSet.getString(COL_TANGGAL),
                 resultSet.getString("status"),
                 instant(resultSet, "created_at"),
                 instant(resultSet, "updated_at")

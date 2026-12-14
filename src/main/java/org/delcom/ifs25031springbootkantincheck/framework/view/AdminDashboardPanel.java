@@ -62,16 +62,16 @@ public class AdminDashboardPanel extends VerticalLayout {
 
     private Div hero(AuthSessionUser user, DashboardSummary summary) {
         Span eyebrow = new Span("RINGKASAN HARI INI");
-        eyebrow.getStyle().set("font-size", "10.5px").set("font-weight", "800")
-                .set("letter-spacing", ".12em").set("color", "#A7F3D0");
+        eyebrow.getStyle().set(Css.FONT_SIZE, Css.SIZE_10_5PX).set(Css.FONT_WEIGHT, "800")
+                .set("letter-spacing", ".12em").set(Css.COLOR, Css.COLOR_MINT);
 
         H1 title = new H1("Selamat datang, " + (user == null ? "Admin" : user.nama()));
-        title.getStyle().set("font-size", "23px").set("font-weight", "800")
-                .set("color", "#FFFFFF").set("margin", "4px 0 6px");
+        title.getStyle().set(Css.FONT_SIZE, "23px").set(Css.FONT_WEIGHT, "800")
+                .set(Css.COLOR, "#FFFFFF").set("margin", "4px 0 6px");
 
         Span date = new Span(DomainDateUtils.formatLongDateId(summary.tanggal())
                 + " · " + summary.stats().menuAktif() + " menu aktif");
-        date.getStyle().set("color", "#D1FAE5").set("font-size", "13px");
+        date.getStyle().set(Css.COLOR, "#D1FAE5").set(Css.FONT_SIZE, "13px");
 
         VerticalLayout left = new VerticalLayout(eyebrow, title, date,
                 Ui.periodBadge(summary.period().status()));
@@ -80,28 +80,28 @@ public class AdminDashboardPanel extends VerticalLayout {
         left.getStyle().set("gap", "2px").set("align-items", "flex-start");
 
         Span metricLabel = new Span("PILIHAN HARI INI");
-        metricLabel.getStyle().set("font-size", "10.5px").set("font-weight", "800")
-                .set("letter-spacing", ".1em").set("color", "#A7F3D0");
+        metricLabel.getStyle().set(Css.FONT_SIZE, Css.SIZE_10_5PX).set(Css.FONT_WEIGHT, "800")
+                .set("letter-spacing", ".1em").set(Css.COLOR, Css.COLOR_MINT);
         Span metricValue = new Span(String.valueOf(summary.stats().pilihanHariIni()));
-        metricValue.getStyle().set("font-size", "42px").set("font-weight", "800")
-                .set("color", "#FFFFFF").set("line-height", "1");
+        metricValue.getStyle().set(Css.FONT_SIZE, "42px").set(Css.FONT_WEIGHT, "800")
+                .set(Css.COLOR, "#FFFFFF").set("line-height", "1");
         Span metricNote = new Span(summary.stats().belumMemilih() + " mahasiswa belum memilih");
-        metricNote.getStyle().set("font-size", "12px").set("color", "#D1FAE5");
+        metricNote.getStyle().set(Css.FONT_SIZE, "12px").set(Css.COLOR, "#D1FAE5");
 
         VerticalLayout right = new VerticalLayout(metricLabel, metricValue, metricNote);
         right.setPadding(false);
         right.setSpacing(false);
         right.setWidth("auto");
         right.getStyle().set("gap", "2px").set("align-items", "flex-end")
-                .set("background", "rgba(255,255,255,.08)").set("border-radius", "14px")
-                .set("padding", "14px 18px");
+                .set(Css.BACKGROUND, "rgba(255,255,255,.08)").set(Css.BORDER_RADIUS, "14px")
+                .set(Css.PADDING, "14px 18px");
 
         HorizontalLayout row = Ui.rowBetween("18px");
         row.setAlignItems(FlexComponent.Alignment.CENTER);
-        row.getStyle().set("flex-wrap", "wrap");
+        row.getStyle().set(Css.FLEX_WRAP, "wrap");
         row.add(left, right);
 
-        Button menuButton = Ui.emerald("Kelola menu", VaadinIcon.CUTLERY);
+        Button menuButton = Ui.accent("Kelola menu", VaadinIcon.CUTLERY);
         menuButton.addClickListener(e -> UI.getCurrent().navigate(MenuHarianView.class));
         Button aiButton = Ui.soft("Analisis AI", VaadinIcon.MAGIC);
         aiButton.addClickListener(e -> UI.getCurrent().navigate(AiInsightsView.class));
@@ -114,8 +114,8 @@ public class AdminDashboardPanel extends VerticalLayout {
 
         Div hero = new Div(row, actions);
         hero.getStyle()
-                .set("background", "linear-gradient(120deg, #053F30 0%, #064E3B 48%, #0B1220 100%)")
-                .set("border-radius", "20px").set("padding", "22px 24px")
+                .set(Css.BACKGROUND, "linear-gradient(120deg, #053F30 0%, #064E3B 48%, #0B1220 100%)")
+                .set(Css.BORDER_RADIUS, "20px").set(Css.PADDING, "22px 24px")
                 .set("display", "flex").set("flex-direction", "column").set("gap", "16px")
                 .set("box-shadow", "0 12px 30px rgba(6,78,59,.22)");
         return hero;
@@ -140,7 +140,7 @@ public class AdminDashboardPanel extends VerticalLayout {
         row.setWidthFull();
         row.setPadding(false);
         row.setSpacing(false);
-        row.getStyle().set("gap", "12px").set("flex-wrap", "wrap");
+        row.getStyle().set("gap", "12px").set(Css.FLEX_WRAP, "wrap");
         return row;
     }
 
@@ -154,7 +154,7 @@ public class AdminDashboardPanel extends VerticalLayout {
         row.setWidthFull();
         row.setPadding(false);
         row.setSpacing(false);
-        row.getStyle().set("gap", "14px").set("flex-wrap", "wrap");
+        row.getStyle().set("gap", "14px").set(Css.FLEX_WRAP, "wrap");
         return row;
     }
 
@@ -177,21 +177,21 @@ public class AdminDashboardPanel extends VerticalLayout {
 
     private Div distributionRow(MenuDistributionItem item) {
         Span label = new Span(item.namaMenu());
-        label.getStyle().set("font-size", "12.5px").set("font-weight", "600")
-                .set("color", Ui.SLATE_TEXT);
+        label.getStyle().set(Css.FONT_SIZE, "12.5px").set(Css.FONT_WEIGHT, "600")
+                .set(Css.COLOR, Ui.SLATE_TEXT);
 
         Span value = new Span(item.count() + " · " + String.format("%.1f", item.percentage()) + "%");
-        value.getStyle().set("font-size", "11.5px").set("color", Ui.SLATE_MUTED);
+        value.getStyle().set(Css.FONT_SIZE, Css.SIZE_11_5PX).set(Css.COLOR, Ui.SLATE_MUTED);
 
         HorizontalLayout line = Ui.rowBetween("8px");
         line.add(label, value);
 
         Div track = new Div();
-        track.getStyle().set("height", "8px").set("border-radius", "999px")
-                .set("background", "#F1F5F9").set("overflow", "hidden");
+        track.getStyle().set(Css.HEIGHT, "8px").set(Css.BORDER_RADIUS, "999px")
+                .set(Css.BACKGROUND, "#F1F5F9").set("overflow", "hidden");
         Div fill = new Div();
-        fill.getStyle().set("height", "100%").set("border-radius", "999px")
-                .set("background", item.color())
+        fill.getStyle().set(Css.HEIGHT, "100%").set(Css.BORDER_RADIUS, "999px")
+                .set(Css.BACKGROUND, item.color())
                 .set("width", Math.max(3, item.percentage()) + "%");
         track.add(fill);
 
@@ -211,21 +211,21 @@ public class AdminDashboardPanel extends VerticalLayout {
         bars.setWidthFull();
         bars.setAlignItems(FlexComponent.Alignment.END);
         bars.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
-        bars.getStyle().set("gap", "8px").set("height", "140px")
+        bars.getStyle().set("gap", "8px").set(Css.HEIGHT, "140px")
                 .set("padding-top", "6px");
 
         for (DailyTrendItem item : summary.weeklyTrend()) {
             int height = max <= 0 ? 6 : Math.max(6, (int) Math.round(96.0 * item.count() / max));
             Div bar = new Div();
-            bar.getStyle().set("height", height + "px").set("width", "100%")
-                    .set("border-radius", "8px 8px 4px 4px")
-                    .set("background", item.tanggal().equals(summary.tanggal())
-                            ? Ui.GREEN : "#A7F3D0");
+            bar.getStyle().set(Css.HEIGHT, height + "px").set("width", "100%")
+                    .set(Css.BORDER_RADIUS, "8px 8px 4px 4px")
+                    .set(Css.BACKGROUND, item.tanggal().equals(summary.tanggal())
+                            ? Ui.GREEN : Css.COLOR_MINT);
             Span count = new Span(String.valueOf(item.count()));
-            count.getStyle().set("font-size", "10.5px").set("font-weight", "700")
-                    .set("color", Ui.SLATE_MUTED).set("text-align", "center");
+            count.getStyle().set(Css.FONT_SIZE, Css.SIZE_10_5PX).set(Css.FONT_WEIGHT, "700")
+                    .set(Css.COLOR, Ui.SLATE_MUTED).set("text-align", "center");
             Span day = new Span(item.hari());
-            day.getStyle().set("font-size", "11px").set("color", Ui.SLATE_MUTED)
+            day.getStyle().set(Css.FONT_SIZE, "11px").set(Css.COLOR, Ui.SLATE_MUTED)
                     .set("text-align", "center");
 
             VerticalLayout col = new VerticalLayout(count, bar, day);
@@ -258,7 +258,7 @@ public class AdminDashboardPanel extends VerticalLayout {
             cards.setWidthFull();
             cards.setPadding(false);
             cards.setSpacing(false);
-            cards.getStyle().set("gap", "12px").set("flex-wrap", "wrap");
+            cards.getStyle().set("gap", "12px").set(Css.FLEX_WRAP, "wrap");
             for (DailyMenuWithDetails menu : summary.todayMenus()) {
                 Div card = todayMenuCard(menu);
                 card.getStyle().set("flex", "1 1 200px");
@@ -271,25 +271,25 @@ public class AdminDashboardPanel extends VerticalLayout {
 
     private Div todayMenuCard(DailyMenuWithDetails menu) {
         Image photo = Ui.foodImage(menu.foto(), menu.namaMenu(), "112px");
-        photo.getStyle().set("border-radius", "12px 12px 0 0");
+        photo.getStyle().set(Css.BORDER_RADIUS, "12px 12px 0 0");
 
         Span name = new Span(menu.namaMenu());
-        name.getStyle().set("font-size", "13.5px").set("font-weight", "700")
-                .set("color", Ui.SLATE_TEXT);
+        name.getStyle().set(Css.FONT_SIZE, "13.5px").set(Css.FONT_WEIGHT, "700")
+                .set(Css.COLOR, Ui.SLATE_TEXT);
         Span meta = new Span(DisplayPresenter.rupiah(menu.harga()) + " · " + menu.kategori());
-        meta.getStyle().set("font-size", "11.5px").set("color", Ui.SLATE_MUTED);
+        meta.getStyle().set(Css.FONT_SIZE, Css.SIZE_11_5PX).set(Css.COLOR, Ui.SLATE_MUTED);
 
         HorizontalLayout badges = Ui.row("6px");
         badges.add(Ui.dailyBadge(menu.dailyStatus()), Ui.availabilityBadge(menu.statusKetersediaan()));
         badges.add(Ui.infoBadge(menu.selectionCount() + " pilihan"));
 
         VerticalLayout info = Ui.column("5px");
-        info.getStyle().set("padding", "10px 12px");
+        info.getStyle().set(Css.PADDING, "10px 12px");
         info.add(name, meta, badges);
 
         Div card = new Div(photo, info);
         card.addClassName("kc-card");
-        card.getStyle().set("padding", "0").set("overflow", "hidden").set("min-width", "190px");
+        card.getStyle().set(Css.PADDING, "0").set("overflow", "hidden").set("min-width", "190px");
         return card;
     }
 
@@ -307,7 +307,7 @@ public class AdminDashboardPanel extends VerticalLayout {
             for (SelectionRecordDetail item : summary.recentSelections()) {
                 if (index++ > 0) {
                     Div divider = new Div();
-                    divider.getStyle().set("height", "1px").set("background", Ui.SLATE_BORDER)
+                    divider.getStyle().set(Css.HEIGHT, "1px").set(Css.BACKGROUND, Ui.SLATE_BORDER)
                             .set("margin", "8px 0");
                     list.add(divider);
                 }
@@ -323,14 +323,14 @@ public class AdminDashboardPanel extends VerticalLayout {
         VerticalLayout student = Ui.column("1px");
         student.setWidth("auto");
         Span name = new Span(item.studentName());
-        name.getStyle().set("font-size", "13px").set("font-weight", "700");
+        name.getStyle().set(Css.FONT_SIZE, "13px").set(Css.FONT_WEIGHT, "700");
         student.add(name, Ui.muted(item.nim() + " · " + item.prodi()));
 
         Span menu = new Span(item.namaMenu());
-        menu.getStyle().set("font-size", "12.5px").set("color", "#334155");
+        menu.getStyle().set(Css.FONT_SIZE, "12.5px").set(Css.COLOR, "#334155");
 
         Span time = new Span(DisplayPresenter.timeWib(item.updatedAt()));
-        time.getStyle().set("font-size", "11.5px").set("color", Ui.SLATE_MUTED);
+        time.getStyle().set(Css.FONT_SIZE, Css.SIZE_11_5PX).set(Css.COLOR, Ui.SLATE_MUTED);
 
         HorizontalLayout row = Ui.rowBetween("10px");
         HorizontalLayout left = Ui.row("10px");

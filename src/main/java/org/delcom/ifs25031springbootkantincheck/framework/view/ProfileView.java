@@ -30,6 +30,7 @@ import org.delcom.ifs25031springbootkantincheck.usecase.AuthUseCase;
 @Route(value = "profile", layout = MainLayout.class)
 @PageTitle("Profil | KantinCheck")
 public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
+    private static final String ATTR_AUTOCOMPLETE = "autocomplete";
 
     private final AuthSession authSession;
     private final AuthUseCase authUseCase;
@@ -93,20 +94,20 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         body.add(Ui.sectionTitle("Foto profil"));
 
         photoHolder.getStyle().set("display", "flex").set("align-items", "center")
-                .set("justify-content", "center").set("min-height", "120px");
+                .set("justify-content", "center").set("min-height", Css.SIZE_120PX);
 
         upload.onUploaded(() -> {
             String dataUrl = upload.dataUrl();
             if (dataUrl != null) {
                 Image preview = new Image(dataUrl, "Pratinjau foto profil");
-                preview.getStyle().set("width", "120px").set("height", "120px")
+                preview.getStyle().set(Css.WIDTH, Css.SIZE_120PX).set(Css.HEIGHT, Css.SIZE_120PX)
                         .set("object-fit", "cover").set("border-radius", "999px")
-                        .set("border", "3px solid " + Ui.SLATE_BORDER);
+                        .set(Css.BORDER, Css.BORDER_3PX_SOLID + Ui.SLATE_BORDER);
                 photoHolder.removeAll();
                 photoHolder.add(preview);
             }
         });
-        upload.onCleared(() -> renderPhoto());
+        upload.onCleared(this::renderPhoto);
 
         Button savePhoto = Ui.primary("Simpan foto", VaadinIcon.CHECK);
         savePhoto.addClickListener(e -> savePhoto());
@@ -159,13 +160,13 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         body.add(Ui.muted("Gunakan minimal 8 karakter agar akun lebih aman."));
 
         currentPassword.setWidthFull();
-        currentPassword.getElement().setAttribute("autocomplete", "current-password");
+        currentPassword.getElement().setAttribute(ATTR_AUTOCOMPLETE, "current-password");
         newPassword.setWidthFull();
         newPassword.setHelperText("Minimal 8 karakter.");
-        newPassword.getElement().setAttribute("autocomplete", "new-password");
+        newPassword.getElement().setAttribute(ATTR_AUTOCOMPLETE, "new-password");
         confirmPassword.setWidthFull();
         confirmPassword.setHelperText("Ulangi password baru.");
-        confirmPassword.getElement().setAttribute("autocomplete", "new-password");
+        confirmPassword.getElement().setAttribute(ATTR_AUTOCOMPLETE, "new-password");
 
         Button save = Ui.primary("Ubah password", VaadinIcon.LOCK);
         save.addClickListener(e -> savePassword());
@@ -194,16 +195,16 @@ public class ProfileView extends VerticalLayout implements BeforeEnterObserver {
         String path = photoStore.find(user.id()).orElse(null);
         if (path == null) {
             Div avatar = Ui.avatar(DisplayPresenter.initials(user.nama()));
-            avatar.getStyle().set("width", "96px").set("height", "96px")
-                    .set("font-size", "28px").set("border", "3px solid " + Ui.SLATE_BORDER);
+            avatar.getStyle().set(Css.WIDTH, "96px").set(Css.HEIGHT, "96px")
+                    .set("font-size", "28px").set(Css.BORDER, Css.BORDER_3PX_SOLID + Ui.SLATE_BORDER);
             photoHolder.add(avatar);
             return;
         }
 
         Image image = new Image(Ui.photoSrc(path), "Foto profil " + user.nama());
-        image.getStyle().set("width", "120px").set("height", "120px")
+        image.getStyle().set(Css.WIDTH, Css.SIZE_120PX).set(Css.HEIGHT, Css.SIZE_120PX)
                 .set("object-fit", "cover").set("border-radius", "999px")
-                .set("border", "3px solid " + Ui.SLATE_BORDER).set("cursor", "zoom-in");
+                .set(Css.BORDER, Css.BORDER_3PX_SOLID + Ui.SLATE_BORDER).set("cursor", "zoom-in");
         image.addClickListener(e -> ImagePreviewDialog.open("Foto profil", Ui.photoSrc(path)));
         photoHolder.add(image);
     }

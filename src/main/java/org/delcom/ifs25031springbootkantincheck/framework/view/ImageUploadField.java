@@ -41,8 +41,7 @@ public class ImageUploadField extends Div {
             return null;
         }
         String lower = fileName == null ? "" : fileName.toLowerCase(java.util.Locale.ROOT);
-        String mime = lower.endsWith(".png") ? "image/png"
-                : lower.endsWith(".webp") ? "image/webp" : "image/jpeg";
+        String mime = mimeTypeFor(lower);
         return "data:" + mime + ";base64,"
                 + java.util.Base64.getEncoder().encodeToString(data);
     }
@@ -59,5 +58,15 @@ public class ImageUploadField extends Div {
         fileName = null;
         data = null;
         upload.clearFileList();
+    }
+
+    private static String mimeTypeFor(String lowerCaseFileName) {
+        if (lowerCaseFileName.endsWith(".png")) {
+            return "image/png";
+        }
+        if (lowerCaseFileName.endsWith(".webp")) {
+            return "image/webp";
+        }
+        return "image/jpeg";
     }
 }

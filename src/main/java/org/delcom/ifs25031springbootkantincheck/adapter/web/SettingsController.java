@@ -17,6 +17,10 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/settings")
 public class SettingsController {
+    private static final String KEY_CAMPUS_NAME = "campus_name";
+    private static final String KEY_WAKTU_MULAI = "default_waktu_mulai";
+    private static final String KEY_WAKTU_SELESAI = "default_waktu_selesai";
+    private static final String KEY_CANTEEN_SLOGAN = "canteen_slogan";
 
     private final SystemSettingsRepository settingsRepository;
 
@@ -38,20 +42,20 @@ public class SettingsController {
     ) {
         Map<String, String> updates = new LinkedHashMap<>();
 
-        if (JsonBody.isText(body, "campus_name")) {
-            String campusName = JsonBody.text(body, "campus_name").trim();
-            updates.put("campus_name", campusName.isEmpty()
+        if (JsonBody.isText(body, KEY_CAMPUS_NAME)) {
+            String campusName = JsonBody.text(body, KEY_CAMPUS_NAME).trim();
+            updates.put(KEY_CAMPUS_NAME, campusName.isEmpty()
                     ? "Institut Teknologi Del"
                     : campusName);
         }
-        if (JsonBody.isText(body, "default_waktu_mulai")) {
-            updates.put("default_waktu_mulai", JsonBody.text(body, "default_waktu_mulai"));
+        if (JsonBody.isText(body, KEY_WAKTU_MULAI)) {
+            updates.put(KEY_WAKTU_MULAI, JsonBody.text(body, KEY_WAKTU_MULAI));
         }
-        if (JsonBody.isText(body, "default_waktu_selesai")) {
-            updates.put("default_waktu_selesai", JsonBody.text(body, "default_waktu_selesai"));
+        if (JsonBody.isText(body, KEY_WAKTU_SELESAI)) {
+            updates.put(KEY_WAKTU_SELESAI, JsonBody.text(body, KEY_WAKTU_SELESAI));
         }
-        if (JsonBody.isText(body, "canteen_slogan")) {
-            updates.put("canteen_slogan", JsonBody.text(body, "canteen_slogan").trim());
+        if (JsonBody.isText(body, KEY_CANTEEN_SLOGAN)) {
+            updates.put(KEY_CANTEEN_SLOGAN, JsonBody.text(body, KEY_CANTEEN_SLOGAN).trim());
         }
 
         Map<String, Object> response = new LinkedHashMap<>();

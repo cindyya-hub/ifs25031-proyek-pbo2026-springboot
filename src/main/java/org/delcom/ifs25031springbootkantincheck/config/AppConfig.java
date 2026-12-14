@@ -195,13 +195,14 @@ public class AppConfig {
             Supplier<String> adminPasscodeProvider
     ) {
         return new SeedUseCase(
-                menuRepository,
-                dailyMenuRepository,
-                userRepository,
-                studentRepository,
-                menuSelectionRepository,
-                selectionPeriodRepository,
-                systemSettingsRepository,
+                new SeedUseCase.Repositories(
+                        menuRepository,
+                        dailyMenuRepository,
+                        userRepository,
+                        studentRepository,
+                        menuSelectionRepository,
+                        selectionPeriodRepository,
+                        systemSettingsRepository),
                 passwordHasher,
                 adminPasscodeProvider
         );

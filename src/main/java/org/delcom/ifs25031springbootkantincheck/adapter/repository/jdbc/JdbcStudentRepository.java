@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class JdbcStudentRepository extends JdbcRepository implements StudentRepository {
+    private static final String SELECT_PREFIX = "SELECT ";
 
     private static final String COLUMNS = "id, user_id, nim, nama, prodi, created_at";
 
@@ -23,14 +24,14 @@ public class JdbcStudentRepository extends JdbcRepository implements StudentRepo
 
     @Override
     public Optional<StudentEntity> findById(Long id) {
-        return findOne("SELECT " + COLUMNS + " FROM students WHERE id = ?", id);
+        return findOne(SELECT_PREFIX + COLUMNS + " FROM students WHERE id = ?", id);
     }
 
     @Override
     public List<StudentEntity> findAll() {
         try (var connection = connection();
              var statement = connection.prepareStatement(
-                     "SELECT " + COLUMNS + " FROM students ORDER BY nim");
+                     SELECT_PREFIX + COLUMNS + " FROM students ORDER BY nim");
              var resultSet = statement.executeQuery()) {
             List<StudentEntity> students = new ArrayList<>();
             while (resultSet.next()) {
@@ -44,13 +45,13 @@ public class JdbcStudentRepository extends JdbcRepository implements StudentRepo
 
     @Override
     public Optional<StudentEntity> findByUserId(long userId) {
-        return findOne("SELECT " + COLUMNS + " FROM students WHERE user_id = ? LIMIT 1",
+        return findOne(SELECT_PREFIX + COLUMNS + " FROM students WHERE user_id = ? LIMIT 1",
                 userId);
     }
 
     @Override
     public Optional<StudentEntity> findByNim(String nim) {
-        return findOne("SELECT " + COLUMNS + " FROM students WHERE nim = ? LIMIT 1",
+        return findOne(SELECT_PREFIX + COLUMNS + " FROM students WHERE nim = ? LIMIT 1",
                 nim == null ? "" : nim.trim().toUpperCase());
     }
 

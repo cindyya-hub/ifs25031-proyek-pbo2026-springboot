@@ -51,7 +51,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
     private final TextArea prompt = new TextArea("Prompt analisis");
     private final ProgressBar progress = new ProgressBar();
     private final Span status = Ui.muted("Belum ada analisis. Tulis prompt atau pilih contoh di atas.");
-    private final Button generateButton = Ui.emerald("Generate AI", VaadinIcon.MAGIC);
+    private final Button generateButton = Ui.accent("Generate AI", VaadinIcon.MAGIC);
     private final Button saveButton = Ui.primary("Simpan hasil", VaadinIcon.CHECK);
     private final Button applyButton = Ui.soft("Terapkan sebagai pengumuman", VaadinIcon.BELL);
     private final VerticalLayout preview = Ui.column("12px");
@@ -73,7 +73,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
         setPadding(true);
         setSpacing(false);
         setWidthFull();
-        getStyle().set("padding", "20px").set("gap", "18px").set("max-width", "1400px");
+        getStyle().set(Css.PADDING, "20px").set("gap", "18px").set("max-width", "1400px");
     }
 
     @Override
@@ -105,7 +105,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
         prompt.setHelperText("Kosongkan prompt untuk analisis umum.");
 
         HorizontalLayout chips = Ui.row("8px");
-        chips.getStyle().set("flex-wrap", "wrap");
+        chips.getStyle().set(Css.FLEX_WRAP, "wrap");
         for (String preset : PRESET_PROMPTS) {
             Button chip = Ui.soft(preset, VaadinIcon.LIGHTBULB);
             chip.addClickListener(e -> prompt.setValue(preset));
@@ -124,7 +124,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
 
         HorizontalLayout actions = Ui.row("8px");
         actions.setWidth("auto");
-        actions.getStyle().set("flex-wrap", "wrap");
+        actions.getStyle().set(Css.FLEX_WRAP, "wrap");
         actions.add(generateButton, saveButton, applyButton);
 
         VerticalLayout formBody = Ui.column("10px");
@@ -142,7 +142,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
         logBody.add(logBox);
 
         HorizontalLayout top = Ui.row("14px");
-        top.getStyle().set("flex-wrap", "wrap").set("align-items", "stretch");
+        top.getStyle().set(Css.FLEX_WRAP, "wrap").set("align-items", "stretch");
         Div formCard = Ui.card(formBody);
         formCard.getStyle().set("flex", "1 1 420px");
         Div logCard = Ui.card(logBody);
@@ -211,7 +211,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
         preview.removeAll();
 
         HorizontalLayout meta = Ui.row("8px");
-        meta.getStyle().set("flex-wrap", "wrap");
+        meta.getStyle().set(Css.FLEX_WRAP, "wrap");
         meta.add(Ui.badge("Sumber: " + result.source(), "#EFF6FF", "#1D4ED8"),
                 Ui.badge("Model: " + result.model(), "#F1F5F9", "#334155"),
                 Ui.badge(result.generatedAt(), "#ECFDF5", "#047857"));
@@ -223,7 +223,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
             warning.getStyle().set("display", "flex").set("gap", "8px")
                     .set("align-items", "flex-start").set("background", "#FFFBEB")
                     .set("border", "1px solid #FDE68A").set("border-radius", "12px")
-                    .set("padding", "10px 12px");
+                    .set(Css.PADDING, "10px 12px");
             preview.add(warning);
         }
 
@@ -274,7 +274,7 @@ public class AiInsightsView extends VerticalLayout implements BeforeEnterObserve
         title.getStyle().set("font-size", "14px");
         Div card = new Div(title, Ui.text(item.alasan()), priority);
         card.addClassName("kc-card");
-        card.getStyle().set("padding", "12px 14px").set("display", "flex")
+        card.getStyle().set(Css.PADDING, "12px 14px").set("display", "flex")
                 .set("flex-direction", "column").set("gap", "6px")
                 .set("border-left", "3px solid " + Ui.EMERALD);
         return card;

@@ -250,8 +250,8 @@ class SelectionUseCaseTest {
     @Test
     void adminOverviewListsSelectedAndUnselectedStudents() {
         when(periodRepo.findByDate(today)).thenReturn(Optional.of(openAllDay(today)));
-        SelectionRecordDetail record = detail(1L, 1L, today, "Nasi Ayam");
-        when(selectionRepo.findDetailsByDate(today)).thenReturn(List.of(record));
+        SelectionRecordDetail selectionRecord = detail(1L, 1L, today, "Nasi Ayam");
+        when(selectionRepo.findDetailsByDate(today)).thenReturn(List.of(selectionRecord));
         when(studentRepo.findAll()).thenReturn(List.of(
                 student(1L, "11S23001", "Andi"),
                 student(2L, "11S23002", "Budi")));

@@ -6,11 +6,11 @@ import java.util.Optional;
 /**
  * Kontrak generik yang dipakai ulang oleh semua repository.
  */
-public interface IRepository<T, ID> {
+public interface IRepository<T, K> {
 
-    Optional<T> findById(ID id);
+    Optional<T> findById(K id);
 
     List<T> findAll();
 
-    void delete(ID id);
+    void delete(K id);
 }

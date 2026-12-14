@@ -84,45 +84,45 @@ public class StudentPortalPanel extends VerticalLayout {
 
     private Div hero() {
         Span eyebrow = new Span("PORTAL MAHASISWA");
-        eyebrow.getStyle().set("font-size", "10.5px").set("font-weight", "800")
-                .set("letter-spacing", ".12em").set("color", "#A7F3D0");
+        eyebrow.getStyle().set(Css.FONT_SIZE, "10.5px").set(Css.FONT_WEIGHT, "800")
+                .set("letter-spacing", ".12em").set(Css.COLOR, "#A7F3D0");
 
         H1 title = new H1("Halo, " + user.nama());
-        title.getStyle().set("font-size", "23px").set("font-weight", "800")
-                .set("color", "#FFFFFF").set("margin", "4px 0 6px");
+        title.getStyle().set(Css.FONT_SIZE, "23px").set(Css.FONT_WEIGHT, "800")
+                .set(Css.COLOR, "#FFFFFF").set("margin", "4px 0 6px");
 
         Span meta = new Span((user.nim() == null ? "-" : user.nim())
                 + " · " + (user.prodi() == null ? "-" : user.prodi()));
-        meta.getStyle().set("color", "#D1FAE5").set("font-size", "13px");
+        meta.getStyle().set(Css.COLOR, "#D1FAE5").set(Css.FONT_SIZE, "13px");
 
         VerticalLayout left = new VerticalLayout(eyebrow, title, meta,
                 Ui.periodBadge(state.period().status()));
         left.setPadding(false);
         left.setSpacing(false);
-        left.getStyle().set("gap", "2px").set("align-items", "flex-start");
+        left.getStyle().set("gap", "2px").set(Css.ALIGN_ITEMS, "flex-start");
 
         Span date = new Span(DomainDateUtils.formatLongDateId(state.today()));
-        date.getStyle().set("font-size", "14px").set("font-weight", "700").set("color", "#FFFFFF");
+        date.getStyle().set(Css.FONT_SIZE, "14px").set(Css.FONT_WEIGHT, "700").set(Css.COLOR, "#FFFFFF");
         Span window = new Span("Pemilihan " + state.period().waktuMulai()
                 + " – " + state.period().waktuSelesai() + " WIB");
-        window.getStyle().set("font-size", "12px").set("color", "#D1FAE5");
+        window.getStyle().set(Css.FONT_SIZE, "12px").set(Css.COLOR, "#D1FAE5");
 
         VerticalLayout right = new VerticalLayout(date, window);
         right.setPadding(false);
         right.setSpacing(false);
         right.setWidth("auto");
-        right.getStyle().set("gap", "2px").set("align-items", "flex-end")
-                .set("background", "rgba(255,255,255,.08)").set("border-radius", "14px")
-                .set("padding", "14px 18px");
+        right.getStyle().set("gap", "2px").set(Css.ALIGN_ITEMS, "flex-end")
+                .set(Css.BACKGROUND, "rgba(255,255,255,.08)").set(Css.BORDER_RADIUS, "14px")
+                .set(Css.PADDING, "14px 18px");
 
         HorizontalLayout row = Ui.rowBetween("18px");
-        row.getStyle().set("flex-wrap", "wrap");
+        row.getStyle().set(Css.FLEX_WRAP, "wrap");
         row.add(left, right);
 
         Div hero = new Div(row);
         hero.getStyle()
-                .set("background", "linear-gradient(120deg, #053F30 0%, #065F46 55%, #0B1220 100%)")
-                .set("border-radius", "20px").set("padding", "22px 24px")
+                .set(Css.BACKGROUND, "linear-gradient(120deg, #053F30 0%, #065F46 55%, #0B1220 100%)")
+                .set(Css.BORDER_RADIUS, "20px").set(Css.PADDING, "22px 24px")
                 .set("box-shadow", "0 12px 30px rgba(6,78,59,.22)");
         return hero;
     }
@@ -133,9 +133,9 @@ public class StudentPortalPanel extends VerticalLayout {
             return null;
         }
         Div message = new Div(Ui.icon(VaadinIcon.BELL, "#B45309", 18), Ui.text(text));
-        message.getStyle().set("display", "flex").set("gap", "10px").set("align-items", "flex-start")
-                .set("background", "#FFFBEB").set("border", "1px solid #FDE68A")
-                .set("border-radius", "14px").set("padding", "12px 16px");
+        message.getStyle().set("display", "flex").set("gap", "10px").set(Css.ALIGN_ITEMS, "flex-start")
+                .set(Css.BACKGROUND, "#FFFBEB").set("border", "1px solid #FDE68A")
+                .set(Css.BORDER_RADIUS, "14px").set(Css.PADDING, "12px 16px");
         return message;
     }
 
@@ -159,26 +159,26 @@ public class StudentPortalPanel extends VerticalLayout {
         row.setWidthFull();
         row.setPadding(false);
         row.setSpacing(false);
-        row.getStyle().set("gap", "12px").set("flex-wrap", "wrap");
+        row.getStyle().set("gap", "12px").set(Css.FLEX_WRAP, "wrap");
         return row;
     }
 
     private Div selectionSpotlight(SelectionRecordDetail selection) {
         Image photo = Ui.foodImage(selection.foto(), selection.namaMenu(), "100%");
-        photo.getStyle().set("border-radius", "14px").set("max-height", "220px");
+        photo.getStyle().set(Css.BORDER_RADIUS, "14px").set("max-height", "220px");
         photo.addClickListener(e -> ImagePreviewDialog.open(selection.namaMenu(), Ui.photoSrc(selection.foto())));
 
         Span label = new Span("PILIHAN ANDA HARI INI");
-        label.getStyle().set("font-size", "10.5px").set("font-weight", "800")
-                .set("letter-spacing", ".1em").set("color", Ui.EMERALD_DARK);
+        label.getStyle().set(Css.FONT_SIZE, "10.5px").set(Css.FONT_WEIGHT, "800")
+                .set("letter-spacing", ".1em").set(Css.COLOR, Ui.EMERALD_DARK);
         Span name = new Span(selection.namaMenu());
-        name.getStyle().set("font-size", "20px").set("font-weight", "800").set("color", Ui.SLATE_TEXT);
+        name.getStyle().set(Css.FONT_SIZE, "20px").set(Css.FONT_WEIGHT, "800").set(Css.COLOR, Ui.SLATE_TEXT);
         Span meta = new Span(DisplayPresenter.rupiah(selection.harga()) + " · "
                 + DisplayPresenter.timeWib(selection.updatedAt()) + " WIB");
-        meta.getStyle().set("font-size", "12.5px").set("color", Ui.SLATE_MUTED);
+        meta.getStyle().set(Css.FONT_SIZE, "12.5px").set(Css.COLOR, Ui.SLATE_MUTED);
 
         Span hint = new Span("Pilihan dapat diubah selama periode pemilihan masih dibuka.");
-        hint.getStyle().set("font-size", "12px").set("color", Ui.SLATE_MUTED);
+        hint.getStyle().set(Css.FONT_SIZE, "12px").set(Css.COLOR, Ui.SLATE_MUTED);
 
         VerticalLayout detail = new VerticalLayout(label, name, meta, Ui.successBadge("Terkonfirmasi"), hint);
         detail.setPadding(false);
@@ -189,7 +189,7 @@ public class StudentPortalPanel extends VerticalLayout {
         content.setWidthFull();
         content.setPadding(false);
         content.setSpacing(false);
-        content.getStyle().set("gap", "18px").set("align-items", "center").set("flex-wrap", "wrap");
+        content.getStyle().set("gap", "18px").set(Css.ALIGN_ITEMS, "center").set(Css.FLEX_WRAP, "wrap");
         photo.getStyle().set("flex", "0 1 260px");
         detail.getStyle().set("flex", "1 1 240px");
 
@@ -213,7 +213,7 @@ public class StudentPortalPanel extends VerticalLayout {
         cards.setWidthFull();
         cards.setPadding(false);
         cards.setSpacing(false);
-        cards.getStyle().set("gap", "12px").set("flex-wrap", "wrap");
+        cards.getStyle().set("gap", "12px").set(Css.FLEX_WRAP, "wrap");
 
         for (DailyMenuWithDetails menu : dailyMenus) {
             Div card = menuCard(menu);
@@ -226,15 +226,15 @@ public class StudentPortalPanel extends VerticalLayout {
 
     private Div menuCard(DailyMenuWithDetails menu) {
         Image photo = Ui.foodImage(menu.foto(), menu.namaMenu(), "140px");
-        photo.getStyle().set("border-radius", "12px 12px 0 0").set("cursor", "zoom-in");
+        photo.getStyle().set(Css.BORDER_RADIUS, "12px 12px 0 0").set("cursor", "zoom-in");
         photo.addClickListener(e -> ImagePreviewDialog.open(menu.namaMenu(), Ui.photoSrc(menu.foto())));
 
         Span name = new Span(menu.namaMenu());
-        name.getStyle().set("font-size", "14px").set("font-weight", "700").set("color", Ui.SLATE_TEXT);
+        name.getStyle().set(Css.FONT_SIZE, "14px").set(Css.FONT_WEIGHT, "700").set(Css.COLOR, Ui.SLATE_TEXT);
         Span price = new Span(DisplayPresenter.rupiah(menu.harga()));
-        price.getStyle().set("font-size", "13px").set("font-weight", "700").set("color", Ui.EMERALD_DARK);
+        price.getStyle().set(Css.FONT_SIZE, "13px").set(Css.FONT_WEIGHT, "700").set(Css.COLOR, Ui.EMERALD_DARK);
         Span category = new Span(menu.kategori());
-        category.getStyle().set("font-size", "11.5px").set("color", Ui.SLATE_MUTED);
+        category.getStyle().set(Css.FONT_SIZE, "11.5px").set(Css.COLOR, Ui.SLATE_MUTED);
 
         HorizontalLayout badges = Ui.row("6px");
         badges.add(Ui.availabilityBadge(menu.statusKetersediaan()));
@@ -249,8 +249,7 @@ public class StudentPortalPanel extends VerticalLayout {
                 && menu.statusKetersediaan() == AvailabilityStatus.TERSEDIA
                 && !selected;
 
-        Button choose = selected ? Ui.soft("Pilihan Anda", VaadinIcon.CHECK)
-                : Ui.emerald(open ? "Pilih menu" : "Tidak tersedia", VaadinIcon.CHECK);
+        Button choose = chooseButton(selected, open);
         choose.setWidthFull();
         choose.setEnabled(open);
         if (open) {
@@ -258,12 +257,12 @@ public class StudentPortalPanel extends VerticalLayout {
         }
 
         VerticalLayout info = Ui.column("6px");
-        info.getStyle().set("padding", "10px 12px 12px");
+        info.getStyle().set(Css.PADDING, "10px 12px 12px");
         info.add(name, category, price, badges, choose);
 
         Div card = new Div(photo, info);
         card.addClassName("kc-card");
-        card.getStyle().set("padding", "0").set("overflow", "hidden").set("min-width", "210px")
+        card.getStyle().set(Css.PADDING, "0").set("overflow", "hidden").set("min-width", "210px")
                 .set("display", "flex").set("flex-direction", "column");
         if (selected) {
             card.getStyle().set("border", "2px solid " + Ui.EMERALD);
@@ -307,5 +306,12 @@ public class StudentPortalPanel extends VerticalLayout {
         grid.setHeight("320px");
         body.add(grid);
         return Ui.card(body);
+    }
+
+    private static Button chooseButton(boolean selected, boolean open) {
+        if (selected) {
+            return Ui.soft("Pilihan Anda", VaadinIcon.CHECK);
+        }
+        return Ui.accent(open ? "Pilih menu" : "Tidak tersedia", VaadinIcon.CHECK);
     }
 }

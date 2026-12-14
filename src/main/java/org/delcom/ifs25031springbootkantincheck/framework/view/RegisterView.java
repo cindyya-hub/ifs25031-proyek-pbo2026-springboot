@@ -69,11 +69,11 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
 
     private Div buildCard() {
         H1 title = new H1("Buat akun mahasiswa");
-        title.getStyle().set("font-size", "24px").set("margin", "0 0 4px")
+        title.getStyle().set(Css.FONT_SIZE, "24px").set(Css.MARGIN, "0 0 4px")
                 .set("font-weight", "800").set("color", Ui.SLATE_TEXT);
         Paragraph subtitle = new Paragraph("Daftar untuk memilih menu kantin harian Anda.");
-        subtitle.getStyle().set("margin", "0 0 16px").set("color", Ui.SLATE_MUTED)
-                .set("font-size", "13px");
+        subtitle.getStyle().set(Css.MARGIN, "0 0 16px").set("color", Ui.SLATE_MUTED)
+                .set(Css.FONT_SIZE, "13px");
 
         nama.setWidthFull();
         nama.setPlaceholder("Nama sesuai KTM");
@@ -93,14 +93,14 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         confirm.setWidthFull();
 
         Div nameRow = new Div(nama, nim);
-        nameRow.getStyle().set("display", "grid").set("grid-template-columns",
-                "repeat(auto-fit, minmax(180px, 1fr))").set("gap", "10px");
+        nameRow.getStyle().set(Css.DISPLAY, "grid").set(Css.GRID_TEMPLATE_COLUMNS,
+                Css.AUTO_FIT_COLUMNS_180).set("gap", "10px");
         Div accountRow = new Div(username, email);
-        accountRow.getStyle().set("display", "grid").set("grid-template-columns",
-                "repeat(auto-fit, minmax(180px, 1fr))").set("gap", "10px");
+        accountRow.getStyle().set(Css.DISPLAY, "grid").set(Css.GRID_TEMPLATE_COLUMNS,
+                Css.AUTO_FIT_COLUMNS_180).set("gap", "10px");
         Div passwordRow = new Div(password, confirm);
-        passwordRow.getStyle().set("display", "grid").set("grid-template-columns",
-                "repeat(auto-fit, minmax(180px, 1fr))").set("gap", "10px");
+        passwordRow.getStyle().set(Css.DISPLAY, "grid").set(Css.GRID_TEMPLATE_COLUMNS,
+                Css.AUTO_FIT_COLUMNS_180).set("gap", "10px");
 
         progress.setIndeterminate(true);
         progress.setVisible(false);
@@ -116,13 +116,13 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         Paragraph loginLine = new Paragraph(
                 new Span("Sudah punya akun? "),
                 new RouterLink("Masuk di sini", LoginView.class));
-        loginLine.getStyle().set("margin", "14px 0 0").set("font-size", "12.5px");
+        loginLine.getStyle().set(Css.MARGIN, "14px 0 0").set(Css.FONT_SIZE, "12.5px");
 
         Div card = new Div(title, subtitle, nameRow, prodi, accountRow, passwordRow,
                 progress, registerButton, loginLine);
         card.addClassName("kc-card");
         card.getStyle().set("width", "min(620px, 94vw)")
-                .set("display", "flex").set("flex-direction", "column").set("gap", "10px");
+                .set(Css.DISPLAY, "flex").set("flex-direction", "column").set("gap", "10px");
         return card;
     }
 

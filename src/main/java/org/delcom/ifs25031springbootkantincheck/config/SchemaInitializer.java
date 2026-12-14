@@ -120,8 +120,9 @@ public class SchemaInitializer {
         try (Connection connection = dataSource.getConnection();
              Statement statement = connection.createStatement()) {
             for (String ddl : DDL) {
-                statement.execute(ddl);
+                statement.addBatch(ddl);
             }
+            statement.executeBatch();
             initialized = true;
             LOG.info("Skema database KantinCheck siap digunakan.");
         } catch (SQLException exception) {

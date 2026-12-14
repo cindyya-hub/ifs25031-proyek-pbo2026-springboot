@@ -26,6 +26,7 @@ import org.delcom.ifs25031springbootkantincheck.domain.entity.PeriodStatus;
  * kartu putih bersudut membulat seperti aplikasi React sebelumnya.
  */
 public final class Ui {
+    private static final String WHITE = "#FFFFFF";
 
     public static final String GREEN = "#064E3B";
     public static final String GREEN_DARK = "#053F30";
@@ -42,11 +43,11 @@ public final class Ui {
     public static Div card() {
         Div card = new Div();
         card.getStyle()
-                .set("background", "#FFFFFF")
+                .set(Css.BACKGROUND, WHITE)
                 .set("border", "1px solid " + SLATE_BORDER)
-                .set("border-radius", "16px")
-                .set("box-shadow", "0 1px 3px rgba(15,23,42,.06)")
-                .set("padding", "20px")
+                .set(Css.BORDER_RADIUS, "16px")
+                .set(Css.BOX_SHADOW, "0 1px 3px rgba(15,23,42,.06)")
+                .set(Css.PADDING, "20px")
                 .set("box-sizing", "border-box");
         return card;
     }
@@ -59,7 +60,7 @@ public final class Ui {
 
     public static Div flushCard() {
         Div card = card();
-        card.getStyle().set("padding", "0").set("overflow", "hidden");
+        card.getStyle().set(Css.PADDING, "0").set("overflow", "hidden");
         return card;
     }
 
@@ -67,7 +68,7 @@ public final class Ui {
         VerticalLayout layout = new VerticalLayout();
         layout.setPadding(false);
         layout.setSpacing(false);
-        layout.getStyle().set("gap", gap).set("width", "100%");
+        layout.getStyle().set("gap", gap).set(Css.WIDTH, "100%");
         return layout;
     }
 
@@ -76,7 +77,7 @@ public final class Ui {
         layout.setPadding(false);
         layout.setSpacing(false);
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
-        layout.getStyle().set("gap", gap).set("width", "100%");
+        layout.getStyle().set("gap", gap).set(Css.WIDTH, "100%");
         return layout;
     }
 
@@ -89,74 +90,74 @@ public final class Ui {
     public static H1 pageTitle(String text) {
         H1 title = new H1(text);
         title.getStyle()
-                .set("font-size", "24px")
-                .set("line-height", "1.3")
-                .set("font-weight", "700")
-                .set("color", SLATE_TEXT)
-                .set("margin", "0");
+                .set(Css.FONT_SIZE, "24px")
+                .set(Css.LINE_HEIGHT, "1.3")
+                .set(Css.FONT_WEIGHT, "700")
+                .set(Css.COLOR, SLATE_TEXT)
+                .set(Css.MARGIN, "0");
         return title;
     }
 
     public static H2 sectionTitle(String text) {
         H2 title = new H2(text);
         title.getStyle()
-                .set("font-size", "17px")
-                .set("line-height", "1.3")
-                .set("font-weight", "700")
-                .set("color", SLATE_TEXT)
-                .set("margin", "0");
+                .set(Css.FONT_SIZE, "17px")
+                .set(Css.LINE_HEIGHT, "1.3")
+                .set(Css.FONT_WEIGHT, "700")
+                .set(Css.COLOR, SLATE_TEXT)
+                .set(Css.MARGIN, "0");
         return title;
     }
 
     public static H3 smallTitle(String text) {
         H3 title = new H3(text);
         title.getStyle()
-                .set("font-size", "14px")
-                .set("font-weight", "700")
-                .set("color", SLATE_TEXT)
-                .set("margin", "0");
+                .set(Css.FONT_SIZE, "14px")
+                .set(Css.FONT_WEIGHT, "700")
+                .set(Css.COLOR, SLATE_TEXT)
+                .set(Css.MARGIN, "0");
         return title;
     }
 
     public static Span muted(String text) {
         Span span = new Span(text);
         span.getStyle()
-                .set("font-size", "13px")
-                .set("color", SLATE_MUTED)
-                .set("line-height", "1.5");
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.COLOR, SLATE_MUTED)
+                .set(Css.LINE_HEIGHT, "1.5");
         return span;
     }
 
     public static Span text(String text) {
         Span span = new Span(text);
         span.getStyle()
-                .set("font-size", "13px")
-                .set("color", "#334155")
-                .set("line-height", "1.55");
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.COLOR, "#334155")
+                .set(Css.LINE_HEIGHT, "1.55");
         return span;
     }
 
     public static Span strong(String text) {
         Span span = new Span(text);
         span.getStyle()
-                .set("font-size", "13px")
-                .set("font-weight", "700")
-                .set("color", SLATE_TEXT);
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.FONT_WEIGHT, "700")
+                .set(Css.COLOR, SLATE_TEXT);
         return span;
     }
 
     public static Span badge(String text, String background, String color) {
         Span badge = new Span(text);
         badge.getStyle()
-                .set("display", "inline-flex")
-                .set("align-items", "center")
+                .set(Css.DISPLAY, "inline-flex")
+                .set(Css.ALIGN_ITEMS, Css.CENTER)
                 .set("gap", "4px")
-                .set("padding", "2px 8px")
-                .set("border-radius", "7px")
-                .set("font-size", "11px")
-                .set("font-weight", "700")
-                .set("background", background)
-                .set("color", color)
+                .set(Css.PADDING, "2px 8px")
+                .set(Css.BORDER_RADIUS, "7px")
+                .set(Css.FONT_SIZE, "11px")
+                .set(Css.FONT_WEIGHT, "700")
+                .set(Css.BACKGROUND, background)
+                .set(Css.COLOR, color)
                 .set("white-space", "nowrap");
         return badge;
     }
@@ -181,27 +182,27 @@ public final class Ui {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         button.getStyle()
-                .set("background", GREEN)
-                .set("color", "#FFFFFF")
-                .set("border-radius", "10px")
-                .set("font-size", "13px")
-                .set("font-weight", "600")
-                .set("box-shadow", "none")
-                .set("cursor", "pointer");
+                .set(Css.BACKGROUND, GREEN)
+                .set(Css.COLOR, WHITE)
+                .set(Css.BORDER_RADIUS, "10px")
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.FONT_WEIGHT, "600")
+                .set(Css.BOX_SHADOW, "none")
+                .set(Css.CURSOR, Css.POINTER);
         return button;
     }
 
-    public static Button emerald(String text, VaadinIcon icon) {
+    public static Button accent(String text, VaadinIcon icon) {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         button.getStyle()
-                .set("background", EMERALD)
-                .set("color", "#FFFFFF")
-                .set("border-radius", "10px")
-                .set("font-size", "13px")
-                .set("font-weight", "600")
-                .set("box-shadow", "none")
-                .set("cursor", "pointer");
+                .set(Css.BACKGROUND, EMERALD)
+                .set(Css.COLOR, WHITE)
+                .set(Css.BORDER_RADIUS, "10px")
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.FONT_WEIGHT, "600")
+                .set(Css.BOX_SHADOW, "none")
+                .set(Css.CURSOR, Css.POINTER);
         return button;
     }
 
@@ -209,11 +210,11 @@ public final class Ui {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         button.getStyle()
-                .set("color", GREEN)
-                .set("font-size", "13px")
-                .set("font-weight", "600")
-                .set("border-radius", "9px")
-                .set("cursor", "pointer");
+                .set(Css.COLOR, GREEN)
+                .set(Css.FONT_SIZE, "13px")
+                .set(Css.FONT_WEIGHT, "600")
+                .set(Css.BORDER_RADIUS, "9px")
+                .set(Css.CURSOR, Css.POINTER);
         return button;
     }
 
@@ -221,12 +222,12 @@ public final class Ui {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         button.getStyle()
-                .set("background", "#F1F5F9")
-                .set("color", "#334155")
-                .set("font-size", "12px")
-                .set("font-weight", "600")
-                .set("border-radius", "9px")
-                .set("cursor", "pointer");
+                .set(Css.BACKGROUND, "#F1F5F9")
+                .set(Css.COLOR, "#334155")
+                .set(Css.FONT_SIZE, "12px")
+                .set(Css.FONT_WEIGHT, "600")
+                .set(Css.BORDER_RADIUS, "9px")
+                .set(Css.CURSOR, Css.POINTER);
         return button;
     }
 
@@ -234,20 +235,20 @@ public final class Ui {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_ERROR, ButtonVariant.LUMO_TERTIARY);
         button.getStyle()
-                .set("color", "#B91C1C")
-                .set("font-size", "12px")
-                .set("font-weight", "600")
-                .set("border-radius", "9px")
-                .set("cursor", "pointer");
+                .set(Css.COLOR, "#B91C1C")
+                .set(Css.FONT_SIZE, "12px")
+                .set(Css.FONT_WEIGHT, "600")
+                .set(Css.BORDER_RADIUS, "9px")
+                .set(Css.CURSOR, Css.POINTER);
         return button;
     }
 
     public static Icon icon(VaadinIcon icon, String color, int size) {
         Icon result = new Icon(icon);
         result.getStyle()
-                .set("color", color)
-                .set("width", size + "px")
-                .set("height", size + "px");
+                .set(Css.COLOR, color)
+                .set(Css.WIDTH, size + "px")
+                .set(Css.HEIGHT, size + "px");
         return result;
     }
 
@@ -269,40 +270,40 @@ public final class Ui {
     public static Image foodImage(String raw, String alt, String height) {
         Image image = new Image(photoSrc(raw), alt == null ? "Foto menu" : alt);
         image.getStyle()
-                .set("width", "100%")
-                .set("height", height)
+                .set(Css.WIDTH, "100%")
+                .set(Css.HEIGHT, height)
                 .set("object-fit", "cover")
-                .set("display", "block");
+                .set(Css.DISPLAY, "block");
         return image;
     }
 
     public static Div avatar(String initials) {
         Div avatar = new Div(new Span(initials));
         avatar.getStyle()
-                .set("width", "34px")
-                .set("height", "34px")
-                .set("border-radius", "999px")
-                .set("background", EMERALD)
-                .set("color", "#FFFFFF")
-                .set("display", "flex")
-                .set("align-items", "center")
-                .set("justify-content", "center")
-                .set("font-size", "11px")
-                .set("font-weight", "700")
+                .set(Css.WIDTH, "34px")
+                .set(Css.HEIGHT, "34px")
+                .set(Css.BORDER_RADIUS, "999px")
+                .set(Css.BACKGROUND, EMERALD)
+                .set(Css.COLOR, WHITE)
+                .set(Css.DISPLAY, "flex")
+                .set(Css.ALIGN_ITEMS, Css.CENTER)
+                .set("justify-content", Css.CENTER)
+                .set(Css.FONT_SIZE, "11px")
+                .set(Css.FONT_WEIGHT, "700")
                 .set("flex-shrink", "0");
         return avatar;
     }
 
     public static Div iconCircle(VaadinIcon icon, String background) {
-        Div circle = new Div(icon(icon, "#FFFFFF", 22));
+        Div circle = new Div(icon(icon, WHITE, 22));
         circle.getStyle()
-                .set("width", "48px")
-                .set("height", "48px")
-                .set("border-radius", "999px")
-                .set("background", background)
-                .set("display", "flex")
-                .set("align-items", "center")
-                .set("justify-content", "center")
+                .set(Css.WIDTH, "48px")
+                .set(Css.HEIGHT, "48px")
+                .set(Css.BORDER_RADIUS, "999px")
+                .set(Css.BACKGROUND, background)
+                .set(Css.DISPLAY, "flex")
+                .set(Css.ALIGN_ITEMS, Css.CENTER)
+                .set("justify-content", Css.CENTER)
                 .set("flex-shrink", "0");
         return circle;
     }
@@ -313,9 +314,9 @@ public final class Ui {
         layout.setSpacing(false);
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
         layout.getStyle()
-                .set("padding", "40px 20px")
-                .set("text-align", "center")
-                .set("color", SLATE_MUTED)
+                .set(Css.PADDING, "40px 20px")
+                .set("text-align", Css.CENTER)
+                .set(Css.COLOR, SLATE_MUTED)
                 .set("gap", "6px");
         Icon graphic = icon(icon, "#CBD5E1", 34);
         layout.add(graphic, strong(title), muted(subtitle));
@@ -323,23 +324,23 @@ public final class Ui {
     }
 
     public static void fullWidth(Component component) {
-        component.getElement().getStyle().set("width", "100%");
+        component.getElement().getStyle().set(Css.WIDTH, "100%");
     }
 
     /** Kartu ringkasan statistik dengan ikon berwarna, nilai besar, dan catatan kecil. */
     public static Div statCard(VaadinIcon icon, String label, String value, String note, String color) {
         Div iconBox = iconCircle(icon, color);
-        iconBox.getStyle().set("width", "42px").set("height", "42px");
+        iconBox.getStyle().set(Css.WIDTH, "42px").set(Css.HEIGHT, "42px");
 
         Span labelSpan = new Span(label);
-        labelSpan.getStyle().set("font-size", "11.5px").set("font-weight", "700")
+        labelSpan.getStyle().set(Css.FONT_SIZE, "11.5px").set(Css.FONT_WEIGHT, "700")
                 .set("text-transform", "uppercase").set("letter-spacing", ".04em")
-                .set("color", SLATE_MUTED);
+                .set(Css.COLOR, SLATE_MUTED);
         Span valueSpan = new Span(value);
-        valueSpan.getStyle().set("font-size", "24px").set("font-weight", "800")
-                .set("color", SLATE_TEXT).set("line-height", "1.15");
+        valueSpan.getStyle().set(Css.FONT_SIZE, "24px").set(Css.FONT_WEIGHT, "800")
+                .set(Css.COLOR, SLATE_TEXT).set(Css.LINE_HEIGHT, "1.15");
         Span noteSpan = new Span(note == null ? "" : note);
-        noteSpan.getStyle().set("font-size", "11.5px").set("color", SLATE_MUTED);
+        noteSpan.getStyle().set(Css.FONT_SIZE, "11.5px").set(Css.COLOR, SLATE_MUTED);
 
         VerticalLayout text = new VerticalLayout(labelSpan, valueSpan, noteSpan);
         text.setPadding(false);
@@ -394,7 +395,7 @@ public final class Ui {
         grid.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
         grid.setWidthFull();
         grid.addClassName("kc-grid");
-        grid.getStyle().set("font-size", "13px");
+        grid.getStyle().set(Css.FONT_SIZE, "13px");
     }
 
     public static Span availabilityBadge(AvailabilityStatus status) {
@@ -406,7 +407,7 @@ public final class Ui {
     public static Span dailyBadge(DailyMenuStatus status) {
         return status == DailyMenuStatus.AKTIF
                 ? successBadge("Aktif")
-                : badge("Nonaktif", "#F1F5F9", "#64748B");
+                : badge("Nonaktif", "#F1F5F9", SLATE_MUTED);
     }
 
     public static Span periodBadge(PeriodStatus status) {

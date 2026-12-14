@@ -67,6 +67,19 @@ public class MenuFormDialog extends ModalDialog {
 
         setWidth("min(680px, 96vw)");
 
+        configureFields();
+        configurePhotoControls();
+        addBody(buildBody(defaultDate));
+        populateFromExisting();
+
+        Button cancel = new Button("Batal", e -> close());
+        Button save = Ui.primary(existing == null ? "Tambah menu" : "Simpan perubahan",
+                VaadinIcon.CHECK);
+        save.addClickListener(e -> submit(save));
+        addActions(cancel, save);
+    }
+
+    private void configureFields() {
         nama.setWidthFull();
         nama.setPlaceholder("contoh: Nasi Ayam Bakar");
         kategori.setWidthFull();
@@ -88,7 +101,9 @@ public class MenuFormDialog extends ModalDialog {
                 ? "Tersedia" : "Habis");
         status.setValue(AvailabilityStatus.TERSEDIA);
         status.setWidthFull();
+    }
 
+    private void configurePhotoControls() {
         preset.setWidthFull();
         preset.setItems(PRESET_PHOTOS);
         preset.setItemLabelGenerator(MenuFormDialog::presetLabel);
@@ -110,24 +125,24 @@ public class MenuFormDialog extends ModalDialog {
 
         preview.getStyle().set("width", "100%").set("max-height", "170px")
                 .set("object-fit", "cover").set("border-radius", "12px")
-                .set("border", "1px solid " + Ui.SLATE_BORDER).set("display", "block");
+                .set("border", "1px solid " + Ui.SLATE_BORDER).set(Css.DISPLAY, "block");
+    }
 
+    private VerticalLayout buildBody(String defaultDate) {
         Span caption = Ui.muted("Unggah PNG/JPG/WEBP maksimal 2.5 MB, pilih foto contoh, "
                 + "atau gunakan foto bawaan.");
         Div photoBox = new Div(preview, caption);
-        photoBox.getStyle().set("display", "flex").set("flex-direction", "column").set("gap", "8px");
+        photoBox.getStyle().set(Css.DISPLAY, "flex").set("flex-direction", "column").set("gap", "8px");
 
         if (existing == null) {
-            if (defaultDate != null && !defaultDate.isBlank()) {
-                assignDate.setValue(LocalDate.parse(defaultDate));
-            } else {
-                assignDate.setValue(LocalDate.parse(DomainDateUtils.getTodayWIB()));
-            }
+            boolean hasDefaultDate = defaultDate != null && !defaultDate.isBlank();
+            assignDate.setValue(LocalDate.parse(
+                    hasDefaultDate ? defaultDate : DomainDateUtils.getTodayWIB()));
             assignDate.setWidthFull();
         }
 
         Div mainGrid = new Div(nama, kategori, harga, status);
-        mainGrid.getStyle().set("display", "grid")
+        mainGrid.getStyle().set(Css.DISPLAY, "grid")
                 .set("grid-template-columns", "repeat(auto-fit, minmax(220px, 1fr))")
                 .set("gap", "10px");
 
@@ -140,8 +155,10 @@ public class MenuFormDialog extends ModalDialog {
         } else {
             body.add(Ui.muted("Foto dibiarkan tetap bila Anda tidak memilih foto baru."));
         }
-        addBody(body);
+        return body;
+    }
 
+    private void populateFromExisting() {
         if (existing != null) {
             nama.setValue(existing.namaMenu());
             kategori.setValue(existing.kategori());
@@ -151,16 +168,8 @@ public class MenuFormDialog extends ModalDialog {
             if (PRESET_PHOTOS.contains(existing.foto())) {
                 preset.setValue(existing.foto());
             }
-            preview.setSrc(currentFallback());
-        } else {
-            preview.setSrc(currentFallback());
         }
-
-        Button cancel = new Button("Batal", e -> close());
-        Button save = Ui.primary(existing == null ? "Tambah menu" : "Simpan perubahan",
-                VaadinIcon.CHECK);
-        save.addClickListener(e -> submit(save));
-        addActions(cancel, save);
+        preview.setSrc(currentFallback());
     }
 
     private static String presetLabel(String path) {

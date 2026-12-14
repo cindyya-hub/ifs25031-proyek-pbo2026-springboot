@@ -33,6 +33,13 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
     private static final Logger LOG = LoggerFactory.getLogger(AiInsightsAdapter.class);
     private static final Locale LOCALE_ID = Locale.of("id", "ID");
 
+    private static final String JSON_CONTENT = "content";
+    private static final String JSON_PARTS = "parts";
+    private static final String MIME_JSON = "application/json";
+    private static final String PRIORITY_HIGH = "Tinggi";
+    private static final String PRIORITY_MEDIUM = "Sedang";
+    private static final String SUFFIX_PILIHAN = " pilihan.";
+
     private static final String SYSTEM_PROMPT =
             "Jawab hanya dengan JSON terstruktur berbahasa Indonesia yang sesuai schema. "
                     + "Gunakan angka nyata dari input.";
@@ -108,14 +115,14 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
         body.put("temperature", 0.4);
         body.put("response_format", Map.of("type", "json_object"));
         body.put("messages", List.of(
-                Map.of("role", "system", "content", SYSTEM_PROMPT),
-                Map.of("role", "user", "content", buildPrompt(input))
+                Map.of("role", "system", JSON_CONTENT, SYSTEM_PROMPT),
+                Map.of("role", "user", JSON_CONTENT, buildPrompt(input))
         ));
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(endpoint + "/chat/completions"))
                 .timeout(Duration.ofSeconds(45))
-                .header("Content-Type", "application/json")
+                .header("Content-Type", MIME_JSON)
                 .header("Authorization", "Bearer " + openAiKey)
                 .POST(HttpRequest.BodyPublishers.ofString(
                         objectMapper.writeValueAsString(body)))
@@ -130,7 +137,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
         }
 
         JsonNode root = objectMapper.readTree(response.body());
-        String rawText = root.path("choices").path(0).path("message").path("content")
+        String rawText = root.path("choices").path(0).path("message").path(JSON_CONTENT)
                 .asString("");
         return parseInsight(rawText, openAiModel, "openai");
     }
@@ -138,12 +145,12 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
     private AIAnalysisResult callGemini(AIAnalysisInput input) throws Exception {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("systemInstruction", Map.of(
-                "parts", List.of(Map.of("text", SYSTEM_PROMPT))));
+                JSON_PARTS, List.of(Map.of("text", SYSTEM_PROMPT))));
         body.put("contents", List.of(Map.of(
                 "role", "user",
-                "parts", List.of(Map.of("text", buildPrompt(input))))));
+                JSON_PARTS, List.of(Map.of("text", buildPrompt(input))))));
         body.put("generationConfig", Map.of(
-                "responseMimeType", "application/json",
+                "responseMimeType", MIME_JSON,
                 "temperature", 0.4));
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -151,7 +158,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
                         "https://generativelanguage.googleapis.com/v1beta/models/"
                                 + geminiModel + ":generateContent?key=" + geminiKey))
                 .timeout(Duration.ofSeconds(45))
-                .header("Content-Type", "application/json")
+                .header("Content-Type", MIME_JSON)
                 .POST(HttpRequest.BodyPublishers.ofString(
                         objectMapper.writeValueAsString(body)))
                 .build();
@@ -166,7 +173,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
 
         JsonNode root = objectMapper.readTree(response.body());
         String rawText = root.path("candidates").path(0)
-                .path("content").path("parts").path(0).path("text").asString("");
+                .path(JSON_CONTENT).path(JSON_PARTS).path(0).path("text").asString("");
         return parseInsight(rawText, geminiModel, "gemini");
     }
 
@@ -182,7 +189,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
                 recommendations.add(new AIAnalysisResult.Rekomendasi(
                         text(item, "judul", "Optimasi Porsi Harian"),
                         text(item, "alasan", "Berdasarkan data pilihan minggu terakhir."),
-                        "Tinggi".equals(text(item, "prioritas", "")) ? "Tinggi" : "Sedang"
+                        PRIORITY_HIGH.equals(text(item, "prioritas", "")) ? PRIORITY_HIGH : PRIORITY_MEDIUM
                 ));
             }
         }
@@ -241,6 +248,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
         int participationRate = input.totalStudents() > 0
                 ? Math.round(((float) input.todaySelections() / input.totalStudents()) * 100)
                 : 0;
+        int unselected = Math.max(0, input.totalStudents() - input.todaySelections());
 
         List<DailyTrendItem> trendCopy = new ArrayList<>(input.weeklyTrend());
         DailyTrendItem peakDay = trendCopy.stream()
@@ -252,52 +260,6 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
 
         int totalWeekly = input.weeklyTrend().stream().mapToInt(DailyTrendItem::count).sum();
 
-        List<String> comparison = new ArrayList<>();
-        comparison.add(topToday != null && secondToday != null
-                ? topToday.namaMenu() + " (" + topToday.todayCount() + " porsi) unggul "
-                + (topToday.todayCount() - secondToday.todayCount()) + " porsi di atas "
-                + secondToday.namaMenu() + " (" + secondToday.todayCount()
-                + " porsi) hari ini."
-                : "Data perbandingan menunggu pilihan tambahan.");
-        sorted7d.stream().limit(2).forEach(menu -> comparison.add(
-                menu.namaMenu() + " (Rp" + formatNumber(menu.harga()) + ") mencatat "
-                        + menu.sevenDayCount() + " porsi dalam 7 hari terakhir."));
-
-        List<String> patterns = new ArrayList<>();
-        patterns.add(peakDay != null
-                ? "Puncak partisipasi minggu ini terjadi pada hari " + peakDay.hari()
-                + " (" + peakDay.tanggal() + ") sebanyak " + peakDay.count() + " pilihan."
-                : "Tren puncak belum tersedia.");
-        patterns.add(lowDay != null
-                ? "Volume terendah tercatat pada hari " + lowDay.hari()
-                + " (" + lowDay.tanggal() + ") sebanyak " + lowDay.count() + " pilihan."
-                : "Tren terendah belum tersedia.");
-        patterns.add("Saat ini tersisa "
-                + Math.max(0, input.totalStudents() - input.todaySelections())
-                + " mahasiswa yang belum menentukan pilihan hari ini.");
-
-        List<AIAnalysisResult.Rekomendasi> recommendations = new ArrayList<>();
-        recommendations.add(new AIAnalysisResult.Rekomendasi(
-                "Prioritaskan Stok " + (top7d != null ? top7d.namaMenu() : "Menu Utama"),
-                "Menjadi menu paling konsisten selama 7 hari dengan total "
-                        + (top7d != null ? top7d.sevenDayCount() : 0)
-                        + " pilihan mahasiswa.",
-                "Tinggi"
-        ));
-        recommendations.add(new AIAnalysisResult.Rekomendasi(
-                "Pengingat Mahasiswa Sebelum Batas Waktu",
-                "Masih terdapat "
-                        + Math.max(0, input.totalStudents() - input.todaySelections())
-                        + " mahasiswa yang belum memilih menu hari ini.",
-                "Tinggi"
-        ));
-        recommendations.add(new AIAnalysisResult.Rekomendasi(
-                "Variasi Menu Pendamping untuk Kategori Minat Rendah",
-                "Menu peringkat bawah (" + (last7d != null ? last7d.namaMenu() : "-")
-                        + ") dapat dirotasi atau dipasangkan dengan promo paket.",
-                "Sedang"
-        ));
-
         return new AIAnalysisResult(
                 "statistical-fallback",
                 "local-statistics",
@@ -307,17 +269,96 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
                         + input.todaySelections() + " mahasiswa (" + participationRate
                         + "%) telah memilih menu hari ini. Total akumulasi pilihan "
                         + "7 hari terakhir mencapai " + totalWeekly + " porsi.",
-                topToday != null
-                        ? topToday.namaMenu() + " memimpin hari ini dengan "
-                        + topToday.todayCount() + " pilihan, sementara secara mingguan "
-                        + (top7d != null ? top7d.namaMenu() : topToday.namaMenu())
-                        + " mencatat " + (top7d != null ? top7d.sevenDayCount()
-                        : topToday.sevenDayCount()) + " pilihan."
-                        : "Belum ada data pilihan menu untuk dianalisis.",
-                comparison,
-                patterns,
-                recommendations
+                describeTopMenus(topToday, top7d),
+                buildComparison(topToday, secondToday, sorted7d),
+                buildPatterns(peakDay, lowDay, unselected),
+                buildFallbackRecommendations(top7d, last7d, unselected)
         );
+    }
+
+    private static String describeTopMenus(
+            AIAnalysisInput.MenuInput topToday,
+            AIAnalysisInput.MenuInput top7d
+    ) {
+        if (topToday == null) {
+            return "Belum ada data pilihan menu untuk dianalisis.";
+        }
+        AIAnalysisInput.MenuInput weeklyTop = top7d != null ? top7d : topToday;
+        return topToday.namaMenu() + " memimpin hari ini dengan "
+                + topToday.todayCount() + " pilihan, sementara secara mingguan "
+                + weeklyTop.namaMenu()
+                + " mencatat " + weeklyTop.sevenDayCount() + SUFFIX_PILIHAN;
+    }
+
+    private static List<String> buildComparison(
+            AIAnalysisInput.MenuInput topToday,
+            AIAnalysisInput.MenuInput secondToday,
+            List<AIAnalysisInput.MenuInput> sorted7d
+    ) {
+        List<String> comparison = new ArrayList<>();
+        if (topToday != null && secondToday != null) {
+            comparison.add(topToday.namaMenu() + " (" + topToday.todayCount() + " porsi) unggul "
+                    + (topToday.todayCount() - secondToday.todayCount()) + " porsi di atas "
+                    + secondToday.namaMenu() + " (" + secondToday.todayCount()
+                    + " porsi) hari ini.");
+        } else {
+            comparison.add("Data perbandingan menunggu pilihan tambahan.");
+        }
+        sorted7d.stream().limit(2).forEach(menu -> comparison.add(
+                menu.namaMenu() + " (Rp" + formatNumber(menu.harga()) + ") mencatat "
+                        + menu.sevenDayCount() + " porsi dalam 7 hari terakhir."));
+        return comparison;
+    }
+
+    private static List<String> buildPatterns(
+            DailyTrendItem peakDay,
+            DailyTrendItem lowDay,
+            int unselected
+    ) {
+        List<String> patterns = new ArrayList<>();
+        patterns.add(peakDay != null
+                ? "Puncak partisipasi minggu ini terjadi pada hari " + peakDay.hari()
+                + " (" + peakDay.tanggal() + ") sebanyak " + peakDay.count() + SUFFIX_PILIHAN
+                : "Tren puncak belum tersedia.");
+        patterns.add(lowDay != null
+                ? "Volume terendah tercatat pada hari " + lowDay.hari()
+                + " (" + lowDay.tanggal() + ") sebanyak " + lowDay.count() + SUFFIX_PILIHAN
+                : "Tren terendah belum tersedia.");
+        patterns.add("Saat ini tersisa " + unselected
+                + " mahasiswa yang belum menentukan pilihan hari ini.");
+        return patterns;
+    }
+
+    private static List<AIAnalysisResult.Rekomendasi> buildFallbackRecommendations(
+            AIAnalysisInput.MenuInput top7d,
+            AIAnalysisInput.MenuInput last7d,
+            int unselected
+    ) {
+        String topName = top7d != null ? top7d.namaMenu() : "Menu Utama";
+        int topCount = top7d != null ? top7d.sevenDayCount() : 0;
+        String lastName = last7d != null ? last7d.namaMenu() : "-";
+
+        List<AIAnalysisResult.Rekomendasi> recommendations = new ArrayList<>();
+        recommendations.add(new AIAnalysisResult.Rekomendasi(
+                "Prioritaskan Stok " + topName,
+                "Menjadi menu paling konsisten selama 7 hari dengan total "
+                        + topCount
+                        + " pilihan mahasiswa.",
+                PRIORITY_HIGH
+        ));
+        recommendations.add(new AIAnalysisResult.Rekomendasi(
+                "Pengingat Mahasiswa Sebelum Batas Waktu",
+                "Masih terdapat " + unselected
+                        + " mahasiswa yang belum memilih menu hari ini.",
+                PRIORITY_HIGH
+        ));
+        recommendations.add(new AIAnalysisResult.Rekomendasi(
+                "Variasi Menu Pendamping untuk Kategori Minat Rendah",
+                "Menu peringkat bawah (" + lastName
+                        + ") dapat dirotasi atau dipasangkan dengan promo paket.",
+                PRIORITY_MEDIUM
+        ));
+        return recommendations;
     }
 
     private static String promptHint(String prompt) {

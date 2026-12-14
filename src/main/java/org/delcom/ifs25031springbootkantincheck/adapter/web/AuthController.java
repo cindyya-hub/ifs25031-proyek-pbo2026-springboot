@@ -25,6 +25,9 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+    private static final String FIELD_USERNAME = "username";
+    private static final String FIELD_EMAIL = "email";
+    private static final String FIELD_PASSWORD = "password";
 
     private final AuthUseCase authUseCase;
 
@@ -45,9 +48,9 @@ public class AuthController {
     ) {
         AuthUseCase.AuthResult result = authUseCase.claimInitialAdmin(
                 JsonBody.text(body, "nama"),
-                JsonBody.text(body, "username"),
-                JsonBody.text(body, "email"),
-                JsonBody.text(body, "password"),
+                JsonBody.text(body, FIELD_USERNAME),
+                JsonBody.text(body, FIELD_EMAIL),
+                JsonBody.text(body, FIELD_PASSWORD),
                 JsonBody.textOrNull(body, "passcode")
         );
         return ResponseEntity.status(201).body(result);
@@ -60,9 +63,9 @@ public class AuthController {
     ) {
         AuthUseCase.AuthResult result = authUseCase.registerAccount(
                 JsonBody.text(body, "nama"),
-                JsonBody.text(body, "username"),
-                JsonBody.text(body, "email"),
-                JsonBody.text(body, "password"),
+                JsonBody.text(body, FIELD_USERNAME),
+                JsonBody.text(body, FIELD_EMAIL),
+                JsonBody.text(body, FIELD_PASSWORD),
                 JsonBody.textOrNull(body, "passcode")
         );
         return ResponseEntity.status(201).body(result);
@@ -77,9 +80,9 @@ public class AuthController {
                 JsonBody.text(body, "nama"),
                 JsonBody.text(body, "nim"),
                 JsonBody.text(body, "prodi"),
-                JsonBody.text(body, "username"),
-                JsonBody.text(body, "email"),
-                JsonBody.text(body, "password")
+                JsonBody.text(body, FIELD_USERNAME),
+                JsonBody.text(body, FIELD_EMAIL),
+                JsonBody.text(body, FIELD_PASSWORD)
         );
         return ResponseEntity.status(201).body(result);
     }
@@ -91,7 +94,7 @@ public class AuthController {
     ) {
         return authUseCase.loginWithCredentials(
                 JsonBody.text(body, "identifier"),
-                JsonBody.text(body, "password")
+                JsonBody.text(body, FIELD_PASSWORD)
         );
     }
 

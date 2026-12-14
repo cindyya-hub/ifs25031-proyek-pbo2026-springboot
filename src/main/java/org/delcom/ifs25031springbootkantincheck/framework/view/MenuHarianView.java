@@ -1,6 +1,5 @@
 package org.delcom.ifs25031springbootkantincheck.framework.view;
 
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
@@ -40,6 +39,7 @@ import java.util.Locale;
 @Route(value = "menu-harian", layout = MainLayout.class)
 @PageTitle("Menu Harian | KantinCheck")
 public class MenuHarianView extends VerticalLayout implements BeforeEnterObserver {
+    private static final String FILTER_ALL = "Semua";
 
     private final AuthSession authSession;
     private final MenuUseCase menuUseCase;
@@ -73,7 +73,7 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         setPadding(true);
         setSpacing(false);
         setWidthFull();
-        getStyle().set("padding", "20px").set("gap", "18px").set("max-width", "1400px");
+        getStyle().set(Css.PADDING, "20px").set("gap", "18px").set("max-width", "1400px");
     }
 
     @Override
@@ -104,20 +104,20 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
                 "Kelola katalog menu, foto, ketersediaan, dan jadwal menu per tanggal.",
                 refresh, add));
 
-        search.setValue("Semua".equals(statusFilter.getValue()) ? "" : search.getValue());
+        search.setValue(FILTER_ALL.equals(statusFilter.getValue()) ? "" : search.getValue());
         search.setWidth("220px");
         search.setClearButtonVisible(true);
         search.setValueChangeMode(ValueChangeMode.LAZY);
         search.addValueChangeListener(e -> applyFilter());
 
         statusFilter.setLabel("Filter status");
-        statusFilter.setItems("Semua", "Aktif", "Nonaktif", "Tersedia", "Habis");
-        statusFilter.setValue("Semua");
-        statusFilter.setWidth("170px");
+        statusFilter.setItems(FILTER_ALL, "Aktif", "Nonaktif", "Tersedia", "Habis");
+        statusFilter.setValue(FILTER_ALL);
+        statusFilter.setWidth(Css.SIZE_170PX);
         statusFilter.addValueChangeListener(e -> applyFilter());
 
         datePicker.setValue(selectedDate);
-        datePicker.setWidth("170px");
+        datePicker.setWidth(Css.SIZE_170PX);
         datePicker.addValueChangeListener(e -> {
             if (e.getValue() != null) {
                 selectedDate = e.getValue();
@@ -126,7 +126,7 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         });
 
         HorizontalLayout toolbar = Ui.row("10px");
-        toolbar.getStyle().set("flex-wrap", "wrap");
+        toolbar.getStyle().set(Css.FLEX_WRAP, "wrap");
         toolbar.add(datePicker, search, statusFilter);
 
         Ui.styleGrid(grid);
@@ -206,7 +206,7 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         });
 
         HorizontalLayout row = Ui.row("10px");
-        row.getStyle().set("flex-wrap", "wrap");
+        row.getStyle().set(Css.FLEX_WRAP, "wrap");
         row.add(start, end, status, save);
         periodBox.add(row);
     }
@@ -230,7 +230,7 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         cards.setWidthFull();
         cards.setPadding(false);
         cards.setSpacing(false);
-        cards.getStyle().set("gap", "12px").set("flex-wrap", "wrap");
+        cards.getStyle().set("gap", "12px").set(Css.FLEX_WRAP, "wrap");
         for (MenuEntity menu : allMenus) {
             cards.add(catalogItem(menu));
         }
@@ -238,7 +238,7 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
     }
 
     private Div catalogItem(MenuEntity menu) {
-        Boolean scheduled = dailyItems.stream()
+        boolean scheduled = dailyItems.stream()
                 .anyMatch(item -> item.menuId() == menu.id());
 
         Image photo = Ui.foodImage(menu.foto(), menu.namaMenu(), "90px");
@@ -246,9 +246,9 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         photo.addClickListener(e -> ImagePreviewDialog.open(menu.namaMenu(), Ui.photoSrc(menu.foto())));
 
         Span name = new Span(menu.namaMenu());
-        name.getStyle().set("font-size", "13px").set("font-weight", "700");
+        name.getStyle().set(Css.FONT_SIZE, "13px").set("font-weight", "700");
         Span meta = new Span(DisplayPresenter.rupiah(menu.harga()) + " · " + menu.kategori());
-        meta.getStyle().set("font-size", "11px").set("color", Ui.SLATE_MUTED);
+        meta.getStyle().set(Css.FONT_SIZE, "11px").set("color", Ui.SLATE_MUTED);
 
         Button schedule = Ui.soft(scheduled ? "Terjadwal" : "Jadwalkan", VaadinIcon.CALENDAR);
         schedule.setEnabled(!scheduled);
@@ -270,19 +270,19 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         }
 
         VerticalLayout info = Ui.column("5px");
-        info.getStyle().set("padding", "8px 10px 10px");
+        info.getStyle().set(Css.PADDING, "8px 10px 10px");
         info.add(name, meta, badges, schedule);
 
         Div card = new Div(photo, info);
         card.addClassName("kc-card");
-        card.getStyle().set("padding", "0").set("overflow", "hidden")
-                .set("flex", "0 1 190px").set("min-width", "170px");
+        card.getStyle().set(Css.PADDING, "0").set("overflow", "hidden")
+                .set("flex", "0 1 190px").set("min-width", Css.SIZE_170PX);
         return card;
     }
 
     private void applyFilter() {
         String query = search.getValue() == null ? "" : search.getValue().trim().toLowerCase(Locale.ROOT);
-        String filter = statusFilter.getValue() == null ? "Semua" : statusFilter.getValue();
+        String filter = statusFilter.getValue() == null ? FILTER_ALL : statusFilter.getValue();
         List<DailyMenuWithDetails> filtered = new ArrayList<>();
         for (DailyMenuWithDetails item : dailyItems) {
             boolean matchesQuery = query.isEmpty()
@@ -314,10 +314,10 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
 
     private Div nameCell(DailyMenuWithDetails item) {
         Span name = new Span(item.namaMenu());
-        name.getStyle().set("font-weight", "700").set("font-size", "12.5px");
+        name.getStyle().set("font-weight", "700").set(Css.FONT_SIZE, "12.5px");
         Span desc = new Span(item.deskripsi() == null || item.deskripsi().isBlank()
                 ? "Tanpa deskripsi" : item.deskripsi());
-        desc.getStyle().set("font-size", "11px").set("color", Ui.SLATE_MUTED)
+        desc.getStyle().set(Css.FONT_SIZE, "11px").set("color", Ui.SLATE_MUTED)
                 .set("display", "block").set("max-width", "340px")
                 .set("white-space", "nowrap").set("overflow", "hidden")
                 .set("text-overflow", "ellipsis");
@@ -381,9 +381,5 @@ public class MenuHarianView extends VerticalLayout implements BeforeEnterObserve
         });
         dialog.addActions(cancel, delete);
         dialog.open();
-    }
-
-    private static void unusedUi() {
-        UI.getCurrent();
     }
 }

@@ -130,6 +130,9 @@ public class AuthSession {
         Cookie cookie = new Cookie(COOKIE_NAME, value);
         cookie.setPath("/");
         cookie.setHttpOnly(true);
+        VaadinRequest request = VaadinService.getCurrentRequest();
+        // Secure hanya bila request memang lewat HTTPS agar login lokal via HTTP tetap jalan.
+        cookie.setSecure(request != null && request.isSecure());
         cookie.setMaxAge(maxAgeSeconds);
         cookie.setAttribute("SameSite", "Lax");
         response.addCookie(cookie);

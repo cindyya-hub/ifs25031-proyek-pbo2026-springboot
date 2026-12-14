@@ -39,6 +39,9 @@ import java.util.Map;
 @Route(value = "users", layout = MainLayout.class)
 @PageTitle("Pengguna | KantinCheck")
 public class UsersView extends VerticalLayout implements BeforeEnterObserver {
+    private static final String FILTER_ALL = "Semua";
+    private static final String LABEL_ADMIN = "Admin";
+    private static final String LABEL_MAHASISWA = "Mahasiswa";
 
     private final AuthSession authSession;
     private final UserRepository userRepository;
@@ -101,8 +104,8 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         search.addValueChangeListener(e -> applyFilter());
 
         roleFilter.setLabel("Peran");
-        roleFilter.setItems("Semua", "Admin", "Mahasiswa");
-        roleFilter.setValue("Semua");
+        roleFilter.setItems(FILTER_ALL, LABEL_ADMIN, LABEL_MAHASISWA);
+        roleFilter.setValue(FILTER_ALL);
         roleFilter.setWidth("170px");
         roleFilter.addValueChangeListener(e -> applyFilter());
 
@@ -117,8 +120,8 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
                 .setAutoWidth(true).setSortable(true);
         grid.addColumn(UserRow::email).setHeader("Email").setFlexGrow(2).setSortable(true);
         grid.addComponentColumn(row -> row.role() == UserRole.ADMIN
-                        ? Ui.badge("Admin", "#EDE9FE", "#5B21B6")
-                        : Ui.successBadge("Mahasiswa"))
+                        ? Ui.badge(LABEL_ADMIN, "#EDE9FE", "#5B21B6")
+                        : Ui.successBadge(LABEL_MAHASISWA))
                 .setHeader("Peran").setAutoWidth(true);
         grid.addColumn(row -> row.nim() == null ? "-" : row.nim())
                 .setHeader("NIM").setAutoWidth(true).setSortable(true);
@@ -193,21 +196,21 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         stats.add(
                 Ui.statCard(VaadinIcon.USERS, "Total pengguna", String.valueOf(rows.size()),
                         "Akun terdaftar", Ui.EMERALD),
-                Ui.statCard(VaadinIcon.SHIELD, "Admin", String.valueOf(admin),
+                Ui.statCard(VaadinIcon.SHIELD, LABEL_ADMIN, String.valueOf(admin),
                         "Pengelola sistem", "#8B5CF6"),
-                Ui.statCard(VaadinIcon.USER, "Mahasiswa", String.valueOf(students),
+                Ui.statCard(VaadinIcon.USER, LABEL_MAHASISWA, String.valueOf(students),
                         "Pemilih menu", "#2563EB"));
     }
 
     private void applyFilter() {
         String query = search.getValue() == null ? ""
                 : search.getValue().trim().toLowerCase(Locale.ROOT);
-        String role = roleFilter.getValue() == null ? "Semua" : roleFilter.getValue();
+        String role = roleFilter.getValue() == null ? FILTER_ALL : roleFilter.getValue();
 
         List<UserRow> filtered = rows.stream()
                 .filter(row -> switch (role) {
-                    case "Admin" -> row.role() == UserRole.ADMIN;
-                    case "Mahasiswa" -> row.role() == UserRole.STUDENT;
+                    case LABEL_ADMIN -> row.role() == UserRole.ADMIN;
+                    case LABEL_MAHASISWA -> row.role() == UserRole.STUDENT;
                     default -> true;
                 })
                 .filter(row -> query.isEmpty()

@@ -157,7 +157,7 @@ public class MenuUseCase {
         if (trimmed.matches("(?i)^https://.*")) {
             return trimmed;
         }
-        if (trimmed.matches("(?i)^data:image/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$")) {
+        if (trimmed.matches("(?i)^data:image/(png|jpeg|jpg|webp);base64,[a-z0-9+/=]+$")) {
             if (trimmed.length() > 3_500_000) {
                 throw new ValidationException("Ukuran foto terlalu besar (maksimal 2.5 MB).");
             }

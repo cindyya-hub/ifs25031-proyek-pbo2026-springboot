@@ -57,39 +57,71 @@ public class DashboardStatsUseCase {
         List<MenuSelectionRepository.DailyMenuCount> rangeCounts =
                 selectionRepo.getDailyCountsInRange(weekStart, today);
 
-        long activeMenus = todayMenus.stream()
-                .filter(menu -> menu.dailyStatus() == DailyMenuStatus.AKTIF
-                        && menu.statusKetersediaan() == AvailabilityStatus.TERSEDIA)
-                .count();
-
         int pilihanHariIni = todaySelections.size();
         int belumMemilih = (int) Math.max(0, totalMahasiswa - pilihanHariIni);
         long yesterdayUnselected = Math.max(0, totalMahasiswa - yesterdayCount);
 
-        int pilihanDeltaPercent = yesterdayCount > 0
-                ? (int) Math.round(((double) (pilihanHariIni - yesterdayCount)
-                / yesterdayCount) * 100)
-                : (pilihanHariIni > 0 ? 100 : 0);
+        List<MenuCount> sortedMenus = countSelectionsByMenu(todaySelections);
+        MenuCount topMenu = sortedMenus.isEmpty() ? null : sortedMenus.get(0);
 
-        int belumMemilihDeltaPercent = yesterdayUnselected > 0
-                ? (int) Math.round(((double) (belumMemilih - yesterdayUnselected)
-                / yesterdayUnselected) * 100)
-                : 0;
+        DashboardSummary.Stats stats = new DashboardSummary.Stats(
+                (int) countActiveMenus(todayMenus),
+                pilihanHariIni,
+                deltaPercentAgainstYesterday(pilihanHariIni, yesterdayCount),
+                belumMemilih,
+                deltaPercentUnselected(belumMemilih, yesterdayUnselected),
+                (int) totalMahasiswa,
+                topMenu != null ? topMenu.namaMenu : "Belum Ada",
+                topMenu != null ? topMenu.count : 0
+        );
 
+        return new DashboardSummary(
+                today,
+                stats,
+                period,
+                todayMenus,
+                buildDistribution(sortedMenus),
+                todaySelections.stream().limit(8).toList(),
+                buildWeeklyTrend(today, rangeCounts)
+        );
+    }
+
+    private static long countActiveMenus(List<DailyMenuWithDetails> todayMenus) {
+        return todayMenus.stream()
+                .filter(menu -> menu.dailyStatus() == DailyMenuStatus.AKTIF
+                        && menu.statusKetersediaan() == AvailabilityStatus.TERSEDIA)
+                .count();
+    }
+
+    private static int deltaPercentAgainstYesterday(int todayCount, long yesterdayCount) {
+        if (yesterdayCount > 0) {
+            return (int) Math.round(((double) (todayCount - yesterdayCount)
+                    / yesterdayCount) * 100);
+        }
+        return todayCount > 0 ? 100 : 0;
+    }
+
+    private static int deltaPercentUnselected(int unselected, long yesterdayUnselected) {
+        if (yesterdayUnselected > 0) {
+            return (int) Math.round(((double) (unselected - yesterdayUnselected)
+                    / yesterdayUnselected) * 100);
+        }
+        return 0;
+    }
+
+    private static List<MenuCount> countSelectionsByMenu(List<SelectionRecordDetail> selections) {
         Map<Long, MenuCount> countsByMenu = new LinkedHashMap<>();
-        for (SelectionRecordDetail selection : todaySelections) {
-            countsByMenu.compute(selection.menuId(), (key, existing) -> {
-                if (existing == null) {
-                    return new MenuCount(selection.menuId(), selection.namaMenu(), 1);
-                }
-                existing.count += 1;
-                return existing;
-            });
+        for (SelectionRecordDetail selection : selections) {
+            countsByMenu.computeIfAbsent(selection.menuId(),
+                    key -> new MenuCount(selection.menuId(), selection.namaMenu(), 0)).count += 1;
         }
 
         List<MenuCount> sortedMenus = new ArrayList<>(countsByMenu.values());
         sortedMenus.sort(Comparator.comparingInt((MenuCount item) -> item.count).reversed());
+        return sortedMenus;
+    }
 
+    private static List<MenuDistributionItem> buildDistribution(List<MenuCount> sortedMenus) {
         int totalChoices = sortedMenus.stream().mapToInt(item -> item.count).sum();
 
         List<MenuDistributionItem> distribution = new ArrayList<>();
@@ -106,9 +138,13 @@ public class DashboardStatsUseCase {
                     CHART_COLORS[idx % CHART_COLORS.length]
             ));
         }
+        return distribution;
+    }
 
-        MenuCount topMenu = sortedMenus.isEmpty() ? null : sortedMenus.get(0);
-
+    private static List<DailyTrendItem> buildWeeklyTrend(
+            String today,
+            List<MenuSelectionRepository.DailyMenuCount> rangeCounts
+    ) {
         List<DailyTrendItem> weeklyTrend = new ArrayList<>();
         for (int i = -6; i <= 0; i++) {
             String dateKey = DomainDateUtils.shiftDate(today, i);
@@ -134,27 +170,7 @@ public class DashboardStatsUseCase {
                     weeklyTrend.isEmpty() ? 0 : totalDayCount - prevCount
             ));
         }
-
-        DashboardSummary.Stats stats = new DashboardSummary.Stats(
-                (int) activeMenus,
-                pilihanHariIni,
-                pilihanDeltaPercent,
-                belumMemilih,
-                belumMemilihDeltaPercent,
-                (int) totalMahasiswa,
-                topMenu != null ? topMenu.namaMenu : "Belum Ada",
-                topMenu != null ? topMenu.count : 0
-        );
-
-        return new DashboardSummary(
-                today,
-                stats,
-                period,
-                todayMenus,
-                distribution,
-                todaySelections.stream().limit(8).toList(),
-                weeklyTrend
-        );
+        return weeklyTrend;
     }
 
     private static final class MenuCount {

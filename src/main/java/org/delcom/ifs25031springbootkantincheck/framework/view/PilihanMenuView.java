@@ -35,6 +35,9 @@ import java.time.LocalDate;
 @Route(value = "pilihan-menu", layout = MainLayout.class)
 @PageTitle("Pilihan Mahasiswa | KantinCheck")
 public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserver {
+    private static final String LABEL_SUDAH_MEMILIH = "Sudah memilih";
+    private static final String LABEL_BELUM_MEMILIH = "Belum memilih";
+    private static final String FILTER_ALL = "Semua";
 
     private final AuthSession authSession;
     private final SelectionUseCase selectionUseCase;
@@ -99,13 +102,13 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
         search.addValueChangeListener(e -> reload());
 
         statusFilter.setLabel("Tampilkan");
-        statusFilter.setItems("Semua", "Sudah memilih", "Belum memilih");
-        statusFilter.setValue("Semua");
+        statusFilter.setItems(FILTER_ALL, LABEL_SUDAH_MEMILIH, LABEL_BELUM_MEMILIH);
+        statusFilter.setValue(FILTER_ALL);
         statusFilter.setWidth("180px");
         statusFilter.addValueChangeListener(e -> applyVisibility());
 
         HorizontalLayout toolbar = Ui.row("10px");
-        toolbar.getStyle().set("flex-wrap", "wrap");
+        toolbar.getStyle().set(Css.FLEX_WRAP, "wrap");
         toolbar.add(datePicker, search, statusFilter);
 
         VerticalLayout toolbarBody = Ui.column("10px");
@@ -114,7 +117,7 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
         toolbarBody.add(toolbar);
 
         HorizontalLayout cards = Ui.row("14px");
-        cards.getStyle().set("flex-wrap", "wrap").set("align-items", "stretch");
+        cards.getStyle().set(Css.FLEX_WRAP, "wrap").set("align-items", "stretch");
         Div periodCard = Ui.card(periodBox);
         periodCard.getStyle().set("flex", "1 1 340px");
         Div summaryCard = Ui.card(summaryBox);
@@ -131,7 +134,7 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
 
     private Div selectedCard() {
         VerticalLayout body = Ui.column("10px");
-        body.add(Ui.sectionTitle("Sudah memilih"));
+        body.add(Ui.sectionTitle(LABEL_SUDAH_MEMILIH));
         body.add(Ui.muted("Daftar pilihan menu mahasiswa pada tanggal terpilih."));
 
         Ui.styleGrid(selectedGrid);
@@ -156,7 +159,7 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
 
     private Div unselectedCard() {
         VerticalLayout body = Ui.column("10px");
-        body.add(Ui.sectionTitle("Belum memilih"));
+        body.add(Ui.sectionTitle(LABEL_BELUM_MEMILIH));
         body.add(Ui.muted("Mahasiswa yang belum mencatat pilihan pada tanggal ini."));
 
         Ui.styleGrid(unselectedGrid);
@@ -166,7 +169,7 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
                 .setFlexGrow(2).setSortable(true);
         unselectedGrid.addColumn(UnselectedStudent::prodi).setHeader("Program studi")
                 .setFlexGrow(1).setSortable(true);
-        unselectedGrid.addComponentColumn(student -> Ui.warningBadge("Belum memilih"))
+        unselectedGrid.addComponentColumn(student -> Ui.warningBadge(LABEL_BELUM_MEMILIH))
                 .setHeader("Status").setAutoWidth(true);
         unselectedGrid.setHeight("260px");
         body.add(unselectedGrid);
@@ -222,7 +225,7 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
         summaryBox.add(track);
 
         HorizontalLayout badges = Ui.row("8px");
-        badges.getStyle().set("flex-wrap", "wrap");
+        badges.getStyle().set(Css.FLEX_WRAP, "wrap");
         badges.add(Ui.successBadge(selectedCount + " sudah memilih"),
                 Ui.warningBadge(unselectedCount + " belum memilih"),
                 Ui.infoBadge(percentage + "% partisipasi"));
@@ -230,12 +233,12 @@ public class PilihanMenuView extends VerticalLayout implements BeforeEnterObserv
     }
 
     private void applyVisibility() {
-        String filter = statusFilter.getValue() == null ? "Semua" : statusFilter.getValue();
+        String filter = statusFilter.getValue() == null ? FILTER_ALL : statusFilter.getValue();
         if (selectedSection != null) {
-            selectedSection.setVisible(!"Belum memilih".equals(filter));
+            selectedSection.setVisible(!LABEL_BELUM_MEMILIH.equals(filter));
         }
         if (unselectedSection != null) {
-            unselectedSection.setVisible(!"Sudah memilih".equals(filter));
+            unselectedSection.setVisible(!LABEL_SUDAH_MEMILIH.equals(filter));
         }
     }
 

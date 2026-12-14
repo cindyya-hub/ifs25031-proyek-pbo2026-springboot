@@ -76,14 +76,14 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         logo.getStyle().set("width", "56px").set("height", "56px");
 
         H1 heading = new H1("KantinCheck");
-        heading.getStyle().set("font-size", "2.4rem").set("margin", "18px 0 10px")
-                .set("font-weight", "800").set("color", "#FFFFFF");
+        heading.getStyle().set(Css.FONT_SIZE, "2.4rem").set(Css.MARGIN, "18px 0 10px")
+                .set(Css.FONT_WEIGHT, "800").set(Css.COLOR, "#FFFFFF");
 
         Paragraph tagline = new Paragraph(
                 "Pantau menu kantin kampus, catat pilihan makan mahasiswa, dan "
                         + "dapatkan insight berbasis AI setiap hari.");
-        tagline.getStyle().set("color", "#D1FAE5").set("line-height", "1.65")
-                .set("max-width", "420px").set("margin", "0 0 22px");
+        tagline.getStyle().set(Css.COLOR, "#D1FAE5").set("line-height", "1.65")
+                .set("max-width", "420px").set(Css.MARGIN, "0 0 22px");
 
         VerticalLayout panel = new VerticalLayout(logo, heading, tagline);
         panel.setPadding(false);
@@ -98,12 +98,12 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private HorizontalLayout feature(VaadinIcon icon, String text) {
         Div dot = new Div(Ui.icon(icon, "#A7F3D0", 15));
-        dot.getStyle().set("display", "flex").set("align-items", "center")
+        dot.getStyle().set(Css.DISPLAY, "flex").set("align-items", "center")
                 .set("justify-content", "center").set("width", "28px").set("height", "28px")
-                .set("border-radius", "999px").set("background", "rgba(16,185,129,.18)")
+                .set(Css.BORDER_RADIUS, "999px").set(Css.BACKGROUND, "rgba(16,185,129,.18)")
                 .set("flex-shrink", "0");
         Span label = new Span(text);
-        label.getStyle().set("color", "#ECFDF5").set("font-size", "13.5px");
+        label.getStyle().set(Css.COLOR, "#ECFDF5").set(Css.FONT_SIZE, "13.5px");
         HorizontalLayout row = new HorizontalLayout(dot, label);
         row.setPadding(false);
         row.setSpacing(false);
@@ -114,12 +114,12 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private Div buildLoginCard() {
         H2 title = new H2("Masuk ke akun");
-        title.getStyle().set("margin", "0 0 4px").set("font-size", "22px").set("font-weight", "800")
-                .set("color", Ui.SLATE_TEXT);
+        title.getStyle().set(Css.MARGIN, "0 0 4px").set(Css.FONT_SIZE, "22px").set(Css.FONT_WEIGHT, "800")
+                .set(Css.COLOR, Ui.SLATE_TEXT);
 
         Paragraph subtitle = new Paragraph("Gunakan akun kampus Anda untuk melanjutkan.");
-        subtitle.getStyle().set("margin", "0 0 18px").set("color", Ui.SLATE_MUTED)
-                .set("font-size", "13px");
+        subtitle.getStyle().set(Css.MARGIN, "0 0 18px").set(Css.COLOR, Ui.SLATE_MUTED)
+                .set(Css.FONT_SIZE, "13px");
 
         username.setId("login-username");
         username.setType("text");
@@ -140,8 +140,8 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         passwordLabel.setFor("login-password");
         passwordLabel.addClassName("kc-field-label");
 
-        inlineError.getStyle().set("display", "none").set("color", "#B91C1C")
-                .set("font-size", "12.5px").set("margin", "-4px 0 10px");
+        inlineError.getStyle().set(Css.DISPLAY, "none").set(Css.COLOR, "#B91C1C")
+                .set(Css.FONT_SIZE, "12.5px").set(Css.MARGIN, "-4px 0 10px");
 
         progress.setIndeterminate(true);
         progress.setVisible(false);
@@ -152,19 +152,19 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginButton.setWidthFull();
         loginButton.addClickShortcut(Key.ENTER);
         loginButton.addClickListener(e -> submit());
-        loginButton.getStyle().set("background", Ui.GREEN).set("border-radius", "10px")
-                .set("font-weight", "700");
+        loginButton.getStyle().set(Css.BACKGROUND, Ui.GREEN).set(Css.BORDER_RADIUS, "10px")
+                .set(Css.FONT_WEIGHT, "700");
 
         Paragraph registerLine = new Paragraph(
                 new Span("Belum punya akun? "),
                 new RouterLink("Daftar sebagai mahasiswa", RegisterView.class));
-        registerLine.getStyle().set("margin", "16px 0 0").set("font-size", "12.5px");
+        registerLine.getStyle().set(Css.MARGIN, "16px 0 0").set(Css.FONT_SIZE, "12.5px");
 
         Div hint = new Div();
         hint.getStyle().set("margin-top", "16px").set("padding", "10px 12px")
-                .set("border-radius", "10px").set("background", "#F8FAFC")
-                .set("border", "1px dashed #CBD5E1").set("font-size", "11.5px")
-                .set("color", "#475569").set("line-height", "1.6");
+                .set(Css.BORDER_RADIUS, "10px").set(Css.BACKGROUND, "#F8FAFC")
+                .set("border", "1px dashed #CBD5E1").set(Css.FONT_SIZE, "11.5px")
+                .set(Css.COLOR, "#475569").set("line-height", "1.6");
         hint.add(new Span("Akun demo — Admin: "));
         hint.add(strong("admin / admin123"));
         hint.add(new Span(" · Mahasiswa: "));
@@ -180,7 +180,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private static Span strong(String text) {
         Span span = new Span(text);
-        span.getStyle().set("font-weight", "700").set("color", "#0F172A");
+        span.getStyle().set(Css.FONT_WEIGHT, "700").set(Css.COLOR, "#0F172A");
         return span;
     }
 
@@ -193,7 +193,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private void submit() {
         setBusy(true);
-        inlineError.getStyle().set("display", "none");
+        inlineError.getStyle().set(Css.DISPLAY, "none");
         try {
             dataBootstrap.ensureReady();
             AuthUseCase.AuthResult result = authUseCase.loginWithCredentials(
@@ -213,7 +213,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
     private void showError(String message) {
         inlineError.setText(message);
-        inlineError.getStyle().set("display", "block");
+        inlineError.getStyle().set(Css.DISPLAY, "block");
         Notifier.error(message);
     }
 

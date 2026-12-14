@@ -16,13 +16,14 @@ import java.util.Map;
  */
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    private static final String KEY_ERROR = "error";
 
     private static final Logger LOG = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
     @ExceptionHandler(DomainException.class)
     public ResponseEntity<Map<String, Object>> handleDomainException(DomainException exception) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("error", exception.getMessage());
+        body.put(KEY_ERROR, exception.getMessage());
         body.put("code", exception.getCode());
         return ResponseEntity.status(exception.getStatusCode()).body(body);
     }
@@ -32,7 +33,7 @@ public class ApiExceptionHandler {
             org.springframework.web.servlet.resource.NoResourceFoundException exception
     ) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("error", "Sumber daya tidak ditemukan.");
+        body.put(KEY_ERROR, "Sumber daya tidak ditemukan.");
         return ResponseEntity.status(404).body(body);
     }
 
@@ -44,7 +45,7 @@ public class ApiExceptionHandler {
                 : exception.getMessage();
 
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("error", message);
+        body.put(KEY_ERROR, message);
         return ResponseEntity.status(500).body(body);
     }
 }

@@ -23,6 +23,8 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class SeedUseCase {
+    private static final String PRODI_INFORMATIKA = "Informatika";
+    private static final String PRODI_SISTEM_INFORMASI = "Sistem Informasi";
 
     private static final List<SampleMenu> SAMPLE_MENUS = List.of(
             new SampleMenu(
@@ -63,18 +65,18 @@ public class SeedUseCase {
     );
 
     private static final List<SampleStudent> SAMPLE_STUDENTS = List.of(
-            new SampleStudent("11S23001", "Budi Santoso", "Informatika"),
-            new SampleStudent("11S23002", "Citra Angelina", "Sistem Informasi"),
-            new SampleStudent("11S23003", "Daniel Pratama", "Informatika"),
+            new SampleStudent("11S23001", "Budi Santoso", PRODI_INFORMATIKA),
+            new SampleStudent("11S23002", "Citra Angelina", PRODI_SISTEM_INFORMASI),
+            new SampleStudent("11S23003", "Daniel Pratama", PRODI_INFORMATIKA),
             new SampleStudent("11S23004", "Eka Putri", "Teknik Elektro"),
             new SampleStudent("11S23005", "Fahri Ramadhan", "Manajemen Rekayasa"),
-            new SampleStudent("11S23006", "Grace Hutabarat", "Informatika"),
+            new SampleStudent("11S23006", "Grace Hutabarat", PRODI_INFORMATIKA),
             new SampleStudent("11S23007", "Hendra Simanjuntak", "Teknologi Informasi"),
-            new SampleStudent("11S23008", "Indah Tambunan", "Sistem Informasi"),
-            new SampleStudent("11S23009", "Joshua Siregar", "Informatika"),
+            new SampleStudent("11S23008", "Indah Tambunan", PRODI_SISTEM_INFORMASI),
+            new SampleStudent("11S23009", "Joshua Siregar", PRODI_INFORMATIKA),
             new SampleStudent("11S23010", "Kevin Pasaribu", "Teknik Bioproses"),
-            new SampleStudent("11S23011", "Lestari Sitorus", "Sistem Informasi"),
-            new SampleStudent("11S23012", "Michael Nababan", "Informatika")
+            new SampleStudent("11S23011", "Lestari Sitorus", PRODI_SISTEM_INFORMASI),
+            new SampleStudent("11S23012", "Michael Nababan", PRODI_INFORMATIKA)
     );
 
     private static final int[][] DAILY_DISTRIBUTION_PATTERN = {
@@ -99,24 +101,30 @@ public class SeedUseCase {
 
     private boolean seededDone = false;
 
-    public SeedUseCase(
+    /** Kumpulan repository yang dibutuhkan proses seed. */
+    public record Repositories(
             MenuRepository menuRepo,
             DailyMenuRepository dailyMenuRepo,
             UserRepository userRepo,
             StudentRepository studentRepo,
             MenuSelectionRepository selectionRepo,
             SelectionPeriodRepository periodRepo,
-            SystemSettingsRepository settingsRepo,
+            SystemSettingsRepository settingsRepo
+    ) {
+    }
+
+    public SeedUseCase(
+            Repositories repositories,
             AuthUseCase.PasswordHasher passwordHasher,
             Supplier<String> adminPasscodeProvider
     ) {
-        this.menuRepo = menuRepo;
-        this.dailyMenuRepo = dailyMenuRepo;
-        this.userRepo = userRepo;
-        this.studentRepo = studentRepo;
-        this.selectionRepo = selectionRepo;
-        this.periodRepo = periodRepo;
-        this.settingsRepo = settingsRepo;
+        this.menuRepo = repositories.menuRepo();
+        this.dailyMenuRepo = repositories.dailyMenuRepo();
+        this.userRepo = repositories.userRepo();
+        this.studentRepo = repositories.studentRepo();
+        this.selectionRepo = repositories.selectionRepo();
+        this.periodRepo = repositories.periodRepo();
+        this.settingsRepo = repositories.settingsRepo();
         this.passwordHasher = passwordHasher;
         this.adminPasscodeProvider = adminPasscodeProvider;
     }

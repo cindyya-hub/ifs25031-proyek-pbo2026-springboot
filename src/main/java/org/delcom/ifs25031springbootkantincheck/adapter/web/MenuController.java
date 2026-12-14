@@ -27,6 +27,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 public class MenuController {
+    private static final String FIELD_STATUS_KETERSEDIAAN = "statusKetersediaan";
 
     private final MenuUseCase menuUseCase;
 
@@ -70,7 +71,7 @@ public class MenuController {
                 JsonBody.text(body, "kategori"),
                 harga,
                 JsonBody.textOrNull(body, "foto"),
-                JsonBody.text(body, "statusKetersediaan").equals("HABIS")
+                JsonBody.text(body, FIELD_STATUS_KETERSEDIAAN).equals("HABIS")
                         ? AvailabilityStatus.HABIS
                         : AvailabilityStatus.TERSEDIA,
                 assignToDate
@@ -94,11 +95,7 @@ public class MenuController {
                 JsonBody.textOrNull(body, "kategori"),
                 JsonBody.integerOrNull(body, "harga"),
                 JsonBody.textOrNull(body, "foto"),
-                JsonBody.has(body, "statusKetersediaan")
-                        ? (JsonBody.text(body, "statusKetersediaan").equals("HABIS")
-                        ? AvailabilityStatus.HABIS
-                        : AvailabilityStatus.TERSEDIA)
-                        : null
+                parseAvailabilityOrNull(body)
         );
 
         Map<String, Object> response = new LinkedHashMap<>();
@@ -132,5 +129,14 @@ public class MenuController {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("updated", true);
         return response;
+    }
+
+    private static AvailabilityStatus parseAvailabilityOrNull(JsonNode body) {
+        if (!JsonBody.has(body, FIELD_STATUS_KETERSEDIAAN)) {
+            return null;
+        }
+        return "HABIS".equals(JsonBody.text(body, FIELD_STATUS_KETERSEDIAAN))
+                ? AvailabilityStatus.HABIS
+                : AvailabilityStatus.TERSEDIA;
     }
 }

@@ -21,6 +21,7 @@ import javax.sql.DataSource;
  */
 @Configuration
 public class DataSourceConfig {
+    private static final String JDBC_POSTGRES_PREFIX = "jdbc:postgresql://";
 
     private static final Logger LOG = LoggerFactory.getLogger(DataSourceConfig.class);
 
@@ -72,7 +73,7 @@ public class DataSourceConfig {
                     env.getProperty("DB_DATABASE"),
                     env.getProperty("SQL_DB_NAME"),
                     "kantincheck");
-            config.setJdbcUrl("jdbc:postgresql://" + host + ":" + port + "/" + database);
+            config.setJdbcUrl(JDBC_POSTGRES_PREFIX + host + ":" + port + "/" + database);
             config.setUsername(firstNonBlank(
                     env.getProperty("DB_USER"),
                     env.getProperty("DB_USERNAME"),
@@ -101,10 +102,10 @@ public class DataSourceConfig {
 
     private static String toJdbcUrl(String url) {
         if (url.startsWith("postgres://")) {
-            return "jdbc:postgresql://" + url.substring("postgres://".length());
+            return JDBC_POSTGRES_PREFIX + url.substring("postgres://".length());
         }
         if (url.startsWith("postgresql://")) {
-            return "jdbc:postgresql://" + url.substring("postgresql://".length());
+            return JDBC_POSTGRES_PREFIX + url.substring("postgresql://".length());
         }
         return url;
     }

@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class JdbcUserRepository extends JdbcRepository implements UserRepository {
+    private static final String SELECT_PREFIX = "SELECT ";
 
     private static final String COLUMNS =
             "id, uid, nama, username, email, password_hash, role, created_at";
@@ -25,14 +26,14 @@ public class JdbcUserRepository extends JdbcRepository implements UserRepository
 
     @Override
     public Optional<UserEntity> findById(Long id) {
-        return findOne("SELECT " + COLUMNS + " FROM users WHERE id = ?", id);
+        return findOne(SELECT_PREFIX + COLUMNS + " FROM users WHERE id = ?", id);
     }
 
     @Override
     public List<UserEntity> findAll() {
         try (var connection = connection();
              var statement = connection.prepareStatement(
-                     "SELECT " + COLUMNS + " FROM users ORDER BY id");
+                     SELECT_PREFIX + COLUMNS + " FROM users ORDER BY id");
              var resultSet = statement.executeQuery()) {
             List<UserEntity> users = new ArrayList<>();
             while (resultSet.next()) {
@@ -48,14 +49,14 @@ public class JdbcUserRepository extends JdbcRepository implements UserRepository
     public Optional<UserEntity> findByEmailOrUsername(String identifier) {
         String normalized = identifier == null ? "" : identifier.trim().toLowerCase();
         return findOne(
-                "SELECT " + COLUMNS + " FROM users "
+                SELECT_PREFIX + COLUMNS + " FROM users "
                         + "WHERE LOWER(email) = ? OR LOWER(username) = ? LIMIT 1",
                 normalized, normalized);
     }
 
     @Override
     public Optional<UserEntity> findByUid(String uid) {
-        return findOne("SELECT " + COLUMNS + " FROM users WHERE uid = ? LIMIT 1", uid);
+        return findOne(SELECT_PREFIX + COLUMNS + " FROM users WHERE uid = ? LIMIT 1", uid);
     }
 
     @Override
