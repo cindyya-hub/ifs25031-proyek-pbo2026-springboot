@@ -22,7 +22,7 @@ public class FileStorage {
 
     private static final Set<String> ALLOWED_EXTENSIONS =
             Set.of("png", "jpg", "jpeg", "webp");
-    private static final long MAX_SIZE_BYTES = 2_500_000L;
+    public static final long MAX_BYTES = 2_500_000L;
 
     private final Path root;
 
@@ -38,7 +38,7 @@ public class FileStorage {
         if (data == null || data.length == 0) {
             throw new ValidationException("Berkas gambar kosong.");
         }
-        if (data.length > MAX_SIZE_BYTES) {
+        if (data.length > MAX_BYTES) {
             throw new ValidationException("Ukuran gambar maksimal 2.5 MB.");
         }
 

@@ -14,6 +14,7 @@ import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import org.delcom.ifs25031springbootkantincheck.adapter.presenter.DisplayPresenter;
 import org.delcom.ifs25031springbootkantincheck.domain.entity.AIAnalysisResult;
 import org.delcom.ifs25031springbootkantincheck.domain.entity.AuthSessionUser;
@@ -31,7 +32,8 @@ import java.util.concurrent.CompletableFuture;
  * Halaman analisis AI: prompt pengguna, ProgressBar saat proses, pratinjau
  * hasil, lalu simpan/terapkan hasil sebagai pengumuman kantin.
  */
-@Route(value = "analisis-ai", layout = MainLayout.class, alias = {"ai-insights"})
+@Route(value = "analisis-ai", layout = MainLayout.class)
+@RouteAlias(value = "ai-insights", layout = MainLayout.class)
 @PageTitle("Analisis AI | KantinCheck")
 public class AiInsightsView extends VerticalLayout implements BeforeEnterObserver {
 

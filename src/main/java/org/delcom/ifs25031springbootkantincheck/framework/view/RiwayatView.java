@@ -14,6 +14,7 @@ import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import org.delcom.ifs25031springbootkantincheck.adapter.presenter.DisplayPresenter;
 import org.delcom.ifs25031springbootkantincheck.domain.DomainDateUtils;
 import org.delcom.ifs25031springbootkantincheck.domain.entity.AuthSessionUser;
@@ -35,7 +36,8 @@ import java.util.Set;
  * <p>Route utama {@code /riwayat} dan alias {@code /user-movements} sesuai
  * kebutuhan modul halaman admin.</p>
  */
-@Route(value = "riwayat", layout = MainLayout.class, alias = {"user-movements"})
+@Route(value = "riwayat", layout = MainLayout.class)
+@RouteAlias(value = "user-movements", layout = MainLayout.class)
 @PageTitle("Riwayat Pilihan | KantinCheck")
 public class RiwayatView extends VerticalLayout implements BeforeEnterObserver {
 
