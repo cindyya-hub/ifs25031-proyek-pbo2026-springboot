@@ -165,7 +165,7 @@ public final class Ui {
     }
 
     public static Span successBadge(String text) {
-        return badge(text, "#ECFDF5", "#047857");
+        return badge(text, "#ECFDF5", EMERALD_STRONG);
     }
 
     public static Span warningBadge(String text) {
