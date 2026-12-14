@@ -108,7 +108,7 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
     private AIAnalysisResult callOpenAi(AIAnalysisInput input) throws Exception {
         String endpoint = openAiEndpoint.isEmpty()
                 ? "https://api.openai.com/v1"
-                : openAiEndpoint.replaceAll("/+$", "");
+                : stripTrailingSlashes(openAiEndpoint);
 
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("model", openAiModel);
@@ -407,5 +407,13 @@ public class AiInsightsAdapter implements AIAnalyzerPort {
 
     private static String formatNumber(int value) {
         return NumberFormat.getInstance(LOCALE_ID).format(value);
+    }
+
+    private static String stripTrailingSlashes(String value) {
+        int end = value.length();
+        while (end > 0 && value.charAt(end - 1) == '/') {
+            end--;
+        }
+        return value.substring(0, end);
     }
 }
