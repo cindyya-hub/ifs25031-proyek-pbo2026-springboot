@@ -31,6 +31,8 @@ public final class Ui {
     public static final String GREEN = "#064E3B";
     public static final String GREEN_DARK = "#053F30";
     public static final String EMERALD = "#10B981";
+    /** Emerald lebih gelap agar teks putih di atasnya memenuhi kontras WCAG AA (5,5:1). */
+    public static final String EMERALD_STRONG = "#047857";
     public static final String EMERALD_DARK = "#059669";
     public static final String SLATE_BG = "#F8FAFC";
     public static final String SLATE_BORDER = "#E2E8F0";
@@ -196,7 +198,7 @@ public final class Ui {
         Button button = icon == null ? new Button(text) : new Button(text, new Icon(icon));
         button.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         button.getStyle()
-                .set(Css.BACKGROUND, EMERALD)
+                .set(Css.BACKGROUND, EMERALD_STRONG)
                 .set(Css.COLOR, WHITE)
                 .set(Css.BORDER_RADIUS, "10px")
                 .set(Css.FONT_SIZE, "13px")
@@ -283,7 +285,7 @@ public final class Ui {
                 .set(Css.WIDTH, "34px")
                 .set(Css.HEIGHT, "34px")
                 .set(Css.BORDER_RADIUS, "999px")
-                .set(Css.BACKGROUND, EMERALD)
+                .set(Css.BACKGROUND, EMERALD_STRONG)
                 .set(Css.COLOR, WHITE)
                 .set(Css.DISPLAY, "flex")
                 .set(Css.ALIGN_ITEMS, Css.CENTER)
